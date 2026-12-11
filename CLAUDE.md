@@ -70,3 +70,14 @@ jessieworks.com에 올리는 앱·페이지 링크는 구글 시트 「JessieWor
 - 시트는 저절로 감시되지 않는다. 사용자가 말해야 반영한다.
 - 새 앱은 2번 「ChatGPT 실무 프롬프트」처럼 블로그 페이지에 iframe으로 끼워 넣는 것이 기본이다 (위 「블로그 연결 구조」 참고).
 - 「블로그 페이지」 탭은 WordPress에서 불러온 기록이다. 다시 불러오면 Data Sources 탭에 새 줄을 추가하고 옛 줄 Notes에 superseded라고 적는다.
+
+## 전자책 작업실 (ebook-studio, 2026-12-11)
+
+| 항목 | 값 |
+|---|---|
+| 원본 코드 | 이 저장소 `ebook-studio/` (`index.html`이 `classic.html`을 불러온다) |
+| 앱 주소 | https://ebook-studio-jessica.vercel.app/ |
+| Vercel 프로젝트 | `ebook-studio-jessica` (팀 island619-1874). 처음엔 CLI로 올렸던 프로젝트라 **GitHub와 자동 연결은 안 돼 있다** |
+| AI 방식 | 방문자 각자의 브라우저에 로그인된 ChatGPT를 새 탭으로 연다 (`chatgpt.com/?q=` + 클립보드 복사). API 키는 받지도 저장하지도 않는다 |
+
+**배포 방법**: `ebook-studio/`를 고쳐 `main`에 합친 뒤, Vercel `create_deployment`로 배포한다. 값은 `gitSource` = github island619-art/perplexity-prompt-generator `main`, `projectSettings.rootDirectory` = `ebook-studio`, `target` = production이다. 배포 뒤 라이브 `classic.html`의 sha1이 저장소 파일과 같은지 대조한다.
