@@ -488,10 +488,11 @@ body{padding-top:var(--jw-h) !important}
 
       <section class="card footcard">
         <div class="row" style="align-items:flex-end;gap:14px;flex-wrap:wrap">
-          <div class="grow" style="min-width:200px"><div class="flabel">AI MODEL · 연결 전</div>
-            <select class="input" id="model" aria-label="AI 모델">
-              <option>Gemini API 연결 필요</option>
-              <option>직접 작성 모드</option>
+          <div class="grow" style="min-width:200px"><div class="flabel">AI · 내 ChatGPT로 쓰기</div>
+            <select class="input" id="gptTask" aria-label="ChatGPT에 맡길 일">
+              <option value="draft">이 챕터 초안 쓰기</option>
+              <option value="continue">이어서 쓰기</option>
+              <option value="polish">문장 다듬기</option>
             </select>
           </div>
           <div class="grow" style="min-width:200px"><div class="flabel">EXPORT · 내보내기</div>
@@ -502,8 +503,12 @@ body{padding-top:var(--jw-h) !important}
             </div>
           </div>
         </div>
-        <button class="btn primary wide" id="generate" type="button">✧ 미리보기 새로 고침</button>
-        <p class="quiet">자동 AI 생성은 제공되지 않습니다. API 키를 입력하거나 저장하지 않으며, PDF는 내려받은 HTML을 열어 인쇄 → PDF 저장으로 만드세요.</p>
+        <div class="row" style="gap:6px;margin-top:10px">
+          <button class="btn primary grow" id="gptOpen" type="button">✧ ChatGPT에서 쓰기</button>
+          <button class="btn grow" id="gptPaste" type="button">⤓ 답 붙여넣기</button>
+        </div>
+        <button class="btn wide" id="generate" type="button">미리보기 새로 고침</button>
+        <p class="quiet">이 브라우저에 로그인된 <b>내 ChatGPT</b>가 새 탭에서 열립니다. 답을 복사한 뒤 「답 붙여넣기」를 누르세요. API 키는 받거나 저장하지 않습니다. PDF는 내려받은 HTML을 열어 인쇄 → PDF 저장으로 만드세요.</p>
       </section>
     </div>
   </main>
@@ -663,7 +668,7 @@ var GUIDE=[
   ['디자인','표지 스타일 6종(궤도·회로·물결·봉우리·결·가지)과 테마 2종, 본문 글자 크기를 고를 수 있습니다. 선택한 표지는 책등과 종이 질감이 있는 3D 모형으로 미리 보입니다.'],
   ['미리보기','오른쪽 패널에서 표지와 내지를 전환하고 이전·다음으로 페이지를 넘겨 확인합니다. ⛶ 버튼으로 미리보기를 확대할 수 있습니다. 모바일에서는 상단의 집필·미리보기 탭으로 오갑니다.'],
   ['내려받기 · 인쇄','HTML, TXT, 백업 JSON 파일을 내려받을 수 있습니다. PDF는 내려받은 HTML을 브라우저에서 열어 인쇄 → PDF로 저장하세요. 웹 배포는 별도 과정입니다.'],
-  ['AI 연결과 키','현재 버전은 AI API 연결이 구현되지 않았습니다. 따라서 API 키를 입력받거나 저장하지 않으며, 자동 생성된다고 표시하지 않습니다.'],
+  ['AI 연결 (내 ChatGPT)','원고 아래 「AI · 내 ChatGPT로 쓰기」에서 할 일(초안 쓰기·이어서 쓰기·문장 다듬기)을 고르고 「ChatGPT에서 쓰기」를 누르세요. 이 브라우저에 로그인된 각자의 ChatGPT가 새 탭에서 열리고, 책 제목·목차·지금 챕터를 담은 요청문이 채워집니다.\n\n요청문이 보이지 않으면 입력창에 붙여넣기(Ctrl+V)만 하면 됩니다. 요청문은 미리 복사해 둡니다.\n\nChatGPT의 답을 복사한 뒤 「답 붙여넣기」를 누르면 지금 챕터 본문에 들어갑니다. 본문이 있으면 바꿀지, 뒤에 이어 붙일지 묻습니다.\n\nAPI 키는 받거나 저장하지 않습니다. ChatGPT 사용량과 요금은 각자의 ChatGPT 계정 기준입니다.'],
   ['안 되는 것들','스캔한 PDF는 자동으로 읽지 못하고, 이미지·도형·발표자 노트 등 원본 문서 레이아웃도 가져오지 않습니다.\n\nHWP와 오래된 바이너리 PPT는 지원하지 않으며, 암호가 걸린 파일은 원본에서 먼저 해제해야 합니다. 유튜브 주소만으로 자막을 가져오지 않습니다.\n\nAI가 작성한 내용은 원본과 대조해야 합니다. 특히 배포 자료라면 출처와 사실을 반드시 검토하세요.']
 ];
 
@@ -1099,7 +1104,7 @@ function action(a){
   else if(a==='html'){closeMenu();exportHtml()}
   else if(a==='txt'){closeMenu();exportTxt()}
   else if(a==='json'){closeMenu();exportJson()}
-  else if(a==='ai'){closeMenu();openInfo('AI 연결 설정','이 버전에는 AI 모델 API 연결이 아직 구현되어 있지 않습니다. API 키를 입력받거나 저장하지 않으며, 원고를 자동으로 생성하지도 않습니다.<br><br>지금은 직접 원고를 쓰고, 표지 스타일과 테마를 고른 뒤 HTML·TXT·백업 파일로 내보내는 기능을 사용할 수 있습니다.')}
+  else if(a==='ai'){closeMenu();openInfo('AI 연결 설정','이 앱은 <b>이 브라우저에 로그인된 내 ChatGPT</b>로 원고를 씁니다. API 키는 받거나 저장하지 않습니다.<br><br>1. 원고 아래 「AI · 내 ChatGPT로 쓰기」에서 할 일을 고릅니다.<br>2. 「ChatGPT에서 쓰기」를 누르면 새 탭에 ChatGPT가 열리고 요청문이 채워집니다. 비어 있으면 붙여넣기(Ctrl+V) 하세요.<br>3. ChatGPT의 답을 복사한 뒤 「답 붙여넣기」를 누르면 지금 챕터 본문에 들어갑니다.<br><br>ChatGPT에 로그인돼 있지 않으면 새 탭에서 먼저 로그인하세요.')}
   else if(a==='guide'){closeMenu();openGuide()}
   else if(a==='add'){addChapter()}
   else if(a==='preview'){closeMenu();setTab('preview')}
@@ -1185,7 +1190,73 @@ $('generate').addEventListener('click',function(){
   $('paper').scrollIntoView({behavior:'smooth',block:'nearest'});
   toast('미리보기를 갱신했습니다.');
 });
-$('model').addEventListener('change',function(){toast('AI 연결 전에는 모델을 바꿀 수 없습니다.')});
+/* ---------- 내 ChatGPT로 쓰기 ---------- */
+var GPT_URL='https://chatgpt.com/', GPT_Q_MAX=6000, FENCE='"""';
+function gptPrompt(task){
+  var c=data.chapters[current]||{title:'',text:''};
+  var outline=data.chapters.map(function(ch,i){return (i+1)+'. '+((ch.title||'').trim()||'(제목 없음)')}).join('\n');
+  var lines=['당신은 한국어 전자책을 함께 쓰는 편집자입니다.',''];
+  if((data.title||'').trim())lines.push('책 제목: '+data.title.trim());
+  if((data.subtitle||'').trim())lines.push('부제: '+data.subtitle.trim());
+  if((data.category||'').trim())lines.push('분야: '+data.category.trim());
+  lines.push('','목차:',outline,'','지금 쓸 챕터: '+(current+1)+'장 '+((c.title||'').trim()||'(제목 없음)'));
+  var body=(c.text||'').trim();
+  if(task==='draft'){
+    lines.push('','요청: 이 챕터의 본문 초안을 써 주세요. 1,200~1,800자, 짧은 문단 여러 개, 쉬운 우리말로 씁니다.');
+    if(body)lines.push('지금까지 적어 둔 메모나 문장을 살려 주세요:',FENCE+body+FENCE);
+  }else if(task==='continue'){
+    lines.push('','요청: 아래 본문에 자연스럽게 이어질 다음 내용을 600~1,000자로 써 주세요. 앞부분은 다시 쓰지 마세요.',FENCE+body+FENCE);
+  }else{
+    lines.push('','요청: 아래 본문의 뜻은 그대로 두고 문장만 매끄럽게 다듬어 주세요. 사실을 더하거나 빼지 마세요.',FENCE+body+FENCE);
+  }
+  lines.push('','답에는 본문만 써 주세요. 제목, 설명, 마크다운 기호(#, **, -)는 넣지 마세요.');
+  return lines.join('\n');
+}
+function copyText(text){
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text).then(function(){return true},function(){return false});
+  return Promise.resolve(false);
+}
+$('gptOpen').addEventListener('click',function(){
+  var task=$('gptTask').value;
+  var c=data.chapters[current]||{text:''};
+  if(task!=='draft'&&!(c.text||'').trim()){toast('이어서 쓰기와 다듬기는 본문이 있어야 합니다. 먼저 「초안 쓰기」를 골라 보세요.');return}
+  var prompt=gptPrompt(task);
+  var copied=copyText(prompt);
+  var q=encodeURIComponent(prompt);
+  var url=q.length<=GPT_Q_MAX?GPT_URL+'?q='+q:GPT_URL;
+  var w=window.open(url,'_blank');
+  copied.then(function(ok){
+    if(!w){toast(ok?'팝업이 막혔습니다. 요청문은 복사해 두었으니 chatgpt.com을 열고 붙여넣기(Ctrl+V) 하세요.':'팝업이 막혔습니다. 주소창 오른쪽에서 이 사이트의 팝업을 허용해 주세요.',{ms:9000});return}
+    if(url===GPT_URL)toast(ok?'요청문이 길어 복사해 두었습니다. ChatGPT 입력창에 붙여넣기(Ctrl+V) 하세요.':'요청문이 길어 자동으로 채우지 못했습니다. 본문을 줄여 다시 시도해 주세요.',{ms:9000});
+    else toast('ChatGPT가 새 탭에서 열렸습니다. 답을 복사한 뒤 「답 붙여넣기」를 누르세요.'+(ok?' (요청문도 복사해 두었습니다)':''),{ms:9000});
+  });
+});
+function cleanAnswer(t){
+  return String(t||'').replace(/\r\n/g,'\n').replace(/^\s*#{1,6}\s+/gm,'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/\n{3,}/g,'\n\n').trim();
+}
+function putAnswer(text){
+  var c=data.chapters[current];
+  var before=snap();
+  var has=!!(c.text||'').trim();
+  var apply=function(mode){
+    var replace=mode==='replace'||!has;
+    c.text=replace?text:(c.text.replace(/\s+$/,'')+'\n\n'+text);
+    save();renderEditor();updateChapterStats();renderStats();renderPreview();
+    offerUndo(before,replace?'ChatGPT 답을 본문에 넣었습니다.':'ChatGPT 답을 본문 뒤에 이어 붙였습니다.');
+  };
+  if(!has){apply('replace');return}
+  askConfirm({title:'답 붙여넣기',body:'지금 챕터에 본문이 있습니다. 어떻게 넣을까요?',ok:'본문 바꾸기',cancel:'뒤에 이어 붙이기'})
+    .then(function(v){apply(v?'replace':'append')});
+}
+$('gptPaste').addEventListener('click',function(){
+  if(!(navigator.clipboard&&navigator.clipboard.readText)){toast('이 브라우저는 붙여넣기 버튼을 지원하지 않습니다. 본문 칸에 직접 붙여넣기(Ctrl+V) 해 주세요.');$('chapterText').focus();return}
+  navigator.clipboard.readText().then(function(t){
+    t=cleanAnswer(t);
+    if(!t){toast('복사된 답이 없습니다. ChatGPT 답 아래의 복사 버튼을 먼저 눌러 주세요.');return}
+    if(t===cleanAnswer(gptPrompt($('gptTask').value))){toast('아직 요청문이 복사돼 있습니다. ChatGPT의 답을 복사한 뒤 다시 눌러 주세요.');return}
+    putAnswer(t);
+  },function(){toast('붙여넣기 권한이 없습니다. 본문 칸에 직접 붙여넣기(Ctrl+V) 해 주세요.',{ms:8000});$('chapterText').focus()});
+});
 
 $('menuBtn').addEventListener('click',openMenu);
 $('menuClose').addEventListener('click',closeMenu);
