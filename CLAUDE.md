@@ -18,3 +18,27 @@
 2. 올린 뒤 그 파일을 다시 내려받는다(드라이브는 `download_file_content` 또는 `read_file_content`). 받은 내용을 로컬 파일로 저장해서 `sha256sum` 또는 `diff`로 원본과 비교한다.
 3. 값이 같으면 "내용까지 대조 완료"라고 보고한다.
 4. 대조할 방법이 없거나 일부만 대조했다면, 확인한 범위를 그대로 말한다. 예: "크기만 확인했고 내용 대조는 못 했어요". 이 경우 GitHub처럼 원본이 그대로 남아 있는 곳의 링크를 함께 알려 준다.
+
+## 연결 정보 (2026-12-11 기준)
+
+마음 한장 카드 만들기(`maum-card/`)가 어디에 어떻게 연결돼 있는지 적어 둔다. 이 저장소에서 작업할 때 먼저 확인한다.
+
+| 항목 | 값 |
+|---|---|
+| 원본 코드 | GitHub `island619-art/perplexity-prompt-generator` › `maum-card/index.html` |
+| 앱 주소 (Vercel) | https://maum-card-eosin.vercel.app/ |
+| Vercel 프로젝트 | `maum-card` (팀 island619-1874), 루트 폴더 `maum-card`, GitHub `main`과 연결 |
+| 예전 주소 (GitHub Pages) | https://island619-art.github.io/perplexity-prompt-generator/maum-card/ (계속 동작하지만 블로그에서는 쓰지 않음) |
+| 블로그 페이지 | https://jessieworks.com/maum-card/ (워드프레스 페이지 ID 624) |
+| 블로그 목차 | https://jessieworks.com/ai-automation/ (페이지 ID 368) 「따라하기 목차」 4번 |
+
+**배포 방식**: `main`에 합치면 Vercel이 자동으로 다시 배포한다. 따로 업로드할 필요 없다.
+
+**블로그 연결 구조 (2번 「ChatGPT 실무 프롬프트」와 같은 방식)**
+- 앱을 블로그 페이지 안에 `iframe`으로 끼워 넣는다. 그래서 블로그 상단 메뉴(홈)가 그대로 보이고, 위쪽 띠에 「새 창에서 크게 열기 ↗」 링크가 있다.
+- 블로그 목차의 링크는 앱 주소가 아니라 **블로그 페이지 주소**(jessieworks.com/…)를 가리킨다.
+- 같은 방식으로 3번 「AI 실전 키트」도 https://jessieworks.com/ai-practical-kit/ (페이지 ID 625)에 넣었다. 이 페이지는 Vercel 프로젝트 `jessica-ai-practical-kit`의 고정 주소 https://jessica-ai-practical-kit.vercel.app/ 를 끼워 넣는다. 이 앱은 GitHub와 연결되지 않은 CLI 배포라 이 저장소에 원본이 없다.
+
+**주의**
+- Vercel 새 프로젝트는 기본으로 「Vercel 로그인한 사람만 보기」(Vercel Authentication) 보호가 켜진다. 블로그 방문자가 보려면 프로젝트 설정에서 꺼야 한다. `maum-card`는 2026-12-11에 껐다.
+- 블로그 목차에 Vercel의 배포별 주소(`…-3wp3fcs7c-…vercel.app`처럼 중간에 무작위 글자가 있는 주소)를 넣지 않는다. 그 배포에 고정돼서 새 버전이 반영되지 않는다. 프로젝트 고정 주소나 블로그 페이지 주소를 쓴다.
