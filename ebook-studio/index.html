@@ -1,0 +1,12 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>전자책 작업실 | Editorial Book Studio</title><style>html,body{margin:0;background:#FAF8F4}html{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}.boot{min-height:100vh;display:flex;align-items:center;justify-content:center;color:#71717A;font-size:13px;letter-spacing:.02em}.boot b{color:#3730A3;font-weight:700}</style></head><body><div class="boot">전자책 작업실을 여는 중…</div><script>
+(async function(){
+  try{
+    var r = await fetch('/classic.html', {cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    var t = await r.text();
+    document.open(); document.write(t); document.close();
+  }catch(e){
+    location.replace('/classic.html');
+  }
+})();
+</script></body></html>

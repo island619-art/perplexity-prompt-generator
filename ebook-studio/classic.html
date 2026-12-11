@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>전자책 작업실 | Editorial Book Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --paper:#FAF8F4; --card:#FFFFFF; --line:rgba(24,24,27,.10); --line-soft:rgba(24,24,27,.06);
+  --ink:#18181B; --ink-2:#3F3F46; --muted:#71717A; --faint:#A1A1AA;
+  --indigo:#3730A3; --indigo-soft:#EEEFFE; --bronze:#B45309; --bronze-soft:#FDF3E7;
+  --serif:'Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo',Georgia,'Times New Roman',serif;
+  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif;
+  --shadow:0 1px 2px rgba(24,24,27,.04),0 14px 34px -18px rgba(24,24,27,.18);
+  --jw-h:34px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+h1,h2,h3,p{margin:0}
+.hidden{display:none!important}
+::selection{background:#DCD8FF}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+.app{display:grid;grid-template-columns:238px minmax(0,1fr) minmax(340px,400px);height:calc(100dvh - var(--jw-h));overflow:hidden}
+
+/* ---------- sidebar ---------- */
+.sidebar{display:flex;flex-direction:column;min-height:0;overflow:auto;padding:20px 14px 16px;background:#FFFDF9;border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 6px 20px}
+.brand .logo{flex:none;width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#1E1B4B,#3730A3);color:#F5F1E8;display:grid;place-items:center;font-size:15px;box-shadow:0 6px 14px -6px rgba(55,48,163,.6)}
+.brand strong{display:block;font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.brand small{display:block;font-size:8px;letter-spacing:.15em;color:var(--faint);margin-top:3px}
+.side-cap{font-size:9px;letter-spacing:.18em;color:var(--faint);padding:0 8px 7px;font-weight:700}
+.outline{display:flex;flex-direction:column;gap:1px;margin-bottom:8px}
+.ol-item{display:grid;grid-template-columns:20px minmax(0,1fr);gap:1px 6px;text-align:left;padding:7px 8px;border-radius:8px;width:100%;transition:background .15s}
+.ol-item:hover{background:#F4F1EA}
+.ol-item.active{background:var(--indigo-soft)}
+.ol-no{grid-row:span 2;font-family:var(--serif);font-size:11px;color:var(--faint);padding-top:1px}
+.ol-title{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ol-meta{font-size:10px;color:var(--faint);font-variant-numeric:tabular-nums}
+.ol-item.active .ol-no{color:var(--indigo)}
+.ol-item.active .ol-title{color:#1E1B4B}
+.side-add{width:100%;border:1px dashed rgba(24,24,27,.2);border-radius:8px;padding:8px;font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:14px}
+.side-add:hover{border-style:solid;border-color:var(--indigo);color:var(--indigo);background:var(--indigo-soft)}
+.side-progress{margin-top:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:10px}
+.sp-row{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-bottom:7px}
+.sp-row b{color:var(--ink);font-variant-numeric:tabular-nums}
+.sp-meta{display:flex;justify-content:space-between;font-size:9.5px;color:var(--faint);margin-top:6px;font-variant-numeric:tabular-nums}
+.side-actions{display:flex;flex-direction:column;gap:2px;padding-top:8px;border-top:1px solid var(--line-soft)}
+.side-btn{text-align:left;font-size:11.5px;padding:7px 9px;border-radius:7px;color:var(--ink-2);font-weight:600}
+.side-btn:hover{background:#F4F1EA}
+
+/* ---------- shared ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:600;color:var(--ink-2);transition:background .15s,border-color .15s,color .15s;white-space:nowrap}
+.btn:hover{border-color:rgba(24,24,27,.2);background:#FFFDF9;color:var(--ink)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.ghost:hover{background:#F1EDE5;color:var(--ink)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#FAF8F4}
+.btn.primary:hover{background:#000;color:#fff}
+.btn.danger{background:#B91C1C;border-color:#B91C1C;color:#fff}
+.btn.danger:hover{background:#991B1B}
+.btn.icon{padding:8px 10px;font-size:15px;line-height:1}
+.btn.wide{width:100%;padding:11px;font-size:12.5px;margin-top:4px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.bar{height:6px;background:#EDE8DD;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3730A3,#7C6CF0);border-radius:99px;transition:width .45s cubic-bezier(.2,.7,.3,1)}
+.hint{font-size:10.5px;color:var(--faint);line-height:1.6;margin-top:7px}
+.quiet{font-size:10.5px;color:var(--faint);text-align:center;margin-top:10px;line-height:1.6}
+.flabel{font-size:9.5px;letter-spacing:.14em;color:var(--muted);font-weight:700;margin:0 0 6px}
+.row{display:flex;gap:10px;align-items:center}
+.row>*{min-width:0}
+.grow{flex:1}
+
+/* ---------- studio ---------- */
+.studio{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--paper)}
+.topbar{display:flex;align-items:center;gap:10px;padding:12px 24px;border-bottom:1px solid var(--line);background:rgba(250,248,244,.92);backdrop-filter:blur(8px)}
+.crumb{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--faint);white-space:nowrap}
+.crumb strong{color:var(--ink-2);font-weight:600}
+.save{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;color:#3F6212;background:#F2F7E8;border:1px solid #DFEACB;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.save .dot{width:6px;height:6px;border-radius:50%;background:#65A30D;flex:none}
+.save.pulse{animation:savepulse .9s ease}
+@keyframes savepulse{0%{box-shadow:0 0 0 0 rgba(101,163,13,.35)}100%{box-shadow:0 0 0 7px rgba(101,163,13,0)}}
+.save-time{color:#6E8653;font-variant-numeric:tabular-nums;font-weight:500}
+.top-actions{margin-left:auto;display:flex;gap:5px;align-items:center}
+.seg{display:none}
+.studio-scroll{flex:1;min-height:0;overflow:auto;padding:22px 26px 70px;display:flex;flex-direction:column;scroll-behavior:smooth}
+.studio-scroll>*{width:100%;max-width:780px;margin-left:auto;margin-right:auto}
+.intro{padding:6px 2px 20px}
+.eyebrow{font-size:9.5px;letter-spacing:.22em;color:var(--bronze);font-weight:700;margin-bottom:9px}
+.intro h1{font-family:var(--serif);font-size:clamp(24px,3vw,31px);font-weight:600;letter-spacing:-.025em;line-height:1.35}
+.intro-sub{color:var(--muted);font-size:12.5px;margin-top:9px;max-width:540px;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+.stat span{display:block;font-size:9.5px;letter-spacing:.08em;color:var(--muted);margin-bottom:3px}
+.stat b{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat small{font-size:10px;color:var(--muted);margin-left:2px}
+.stat em{display:block;font-style:normal;font-size:9px;color:var(--faint);margin-top:1px}
+.intro-bar{margin-top:10px;max-width:560px}
+.intro-bar .bar{height:5px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:baseline;gap:9px;margin-bottom:15px}
+.card-head h2{font-family:var(--serif);font-size:17.5px;font-weight:600;letter-spacing:-.01em}
+.card-head .en{font-size:8.5px;letter-spacing:.17em;color:var(--faint);font-weight:700}
+.card-head .right{margin-left:auto;font-size:10.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+.field{display:block}
+.input{width:100%;border:1px solid var(--line);background:#FFFEFB;border-radius:9px;padding:9px 11px;font-size:13.5px;transition:border-color .15s,box-shadow .15s}
+.input:hover{border-color:rgba(24,24,27,.18)}
+.input:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px rgba(55,48,163,.11)}
+.input::placeholder{color:#B8B2A7}
+.input.title{font-family:var(--serif);font-size:22px;font-weight:600;padding:11px 13px;letter-spacing:-.015em}
+.mb{margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+
+/* starters */
+.starters-block{background:#FBF9F4;border:1px solid var(--line-soft);border-radius:10px;padding:11px 12px;margin-bottom:15px}
+.sb-head{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.sb-head b{font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.sb-head span{font-size:10px;color:var(--faint)}
+.starters{display:flex;flex-wrap:wrap;gap:6px}
+.starter{border:1px dashed rgba(24,24,27,.24);background:#fff;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:600;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.starter:hover{border-style:solid;border-color:var(--indigo);color:var(--indigo);background:var(--indigo-soft)}
+.starter b{font-size:9px;color:var(--faint);font-weight:600}
+
+/* chapter editor */
+.chapter-bar{margin-bottom:13px}
+#chapterTitle{font-family:var(--serif);font-size:20px;font-weight:600;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:4px 2px;background:transparent;margin-bottom:12px}
+#chapterTitle:focus{box-shadow:none;border-color:var(--ink)}
+#chapterText{min-height:300px;resize:vertical;font-family:var(--serif);font-size:16px;line-height:1.95;background:#FFFEFB;padding:15px 16px;letter-spacing:.003em}
+.editor-foot{display:flex;justify-content:space-between;gap:10px;font-size:10.5px;color:var(--muted);margin-top:9px;font-variant-numeric:tabular-nums}
+.editor-foot b{color:var(--ink-2)}
+
+/* cover settings */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:11.5px;color:var(--ink-2);display:inline-flex;align-items:center;gap:5px}
+.chip:hover{border-color:rgba(24,24,27,.25)}
+.chip.active{border-color:var(--ink);background:var(--ink);color:#FAF8F4;font-weight:700}
+.acc{border-top:1px solid var(--line-soft);margin-top:14px;padding-top:10px}
+.acc summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--ink-2);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:'＋';color:var(--faint);font-size:12px}
+.acc[open] summary::after{content:'－'}
+.acc .inner{padding-top:11px}
+.range{width:100%;accent-color:var(--indigo)}
+
+/* ---------- preview pane ---------- */
+.previewpane{display:flex;flex-direction:column;min-width:0;min-height:0;border-left:1px solid var(--line);background:#F2EFE7;padding:14px 14px 12px}
+.pane-top{display:flex;align-items:center;gap:8px;padding:1px 2px 11px}
+.pane-label{font-size:8.5px;letter-spacing:.2em;color:var(--muted);margin-right:auto;font-weight:700}
+.viewtoggle{display:flex;background:#E4DED1;border-radius:8px;padding:2px}
+.viewtoggle button{border-radius:6px;font-size:10.5px;padding:5px 9px;color:#6B6559;font-weight:600}
+.viewtoggle button.active{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.pane-icon{width:28px;height:28px;border-radius:7px;color:var(--muted);font-size:13px;display:grid;place-items:center}
+.pane-icon:hover{background:#E4DED1;color:var(--ink)}
+.stage{flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:22px 10px 26px;border-radius:12px;background:radial-gradient(120% 90% at 50% 12%,#2E2C36 0%,#1B1A20 62%,#131218 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.bookstage{position:relative;width:100%;display:flex;justify-content:center;padding-bottom:20px}
+.book{position:relative;width:min(340px,92%);aspect-ratio:3/4;transform-style:preserve-3d;transform:perspective(1500px) rotateY(-15deg) rotateX(2deg);transition:transform .5s cubic-bezier(.2,.7,.3,1);filter:drop-shadow(0 26px 30px rgba(0,0,0,.55))}
+@media (hover:hover){.book:hover{transform:perspective(1500px) rotateY(-8deg) rotateX(1deg) translateY(-4px)}}
+.book .cover{position:absolute;inset:0 0 0 19px;border-radius:2px 6px 6px 2px;overflow:hidden;container-type:inline-size;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 0 60px rgba(0,0,0,.28)}
+.book .spine{position:absolute;left:0;top:0;bottom:0;width:19px;border-radius:3px 0 0 3px;z-index:4;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(255,255,255,.22) 42%,rgba(255,255,255,.06) 62%,rgba(0,0,0,.5));box-shadow:inset -1px 0 2px rgba(0,0,0,.4)}
+.book .spine span{position:absolute;left:50%;top:8%;transform:translateX(-50%);writing-mode:vertical-rl;max-height:84%;overflow:hidden;font-size:6.5px;letter-spacing:.14em;color:rgba(255,255,255,.62);white-space:nowrap}
+.book .pages{position:absolute;right:-7px;top:4px;bottom:4px;width:9px;border-radius:0 3px 3px 0;background:repeating-linear-gradient(90deg,#F1ECE0 0 1px,#D7CFBE 1px 2px);box-shadow:2px 1px 5px rgba(0,0,0,.35)}
+.book-shadow{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);width:64%;height:20px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.6),transparent 72%);filter:blur(5px)}
+.cover-art{position:absolute;inset:0;opacity:.75;pointer-events:none}
+.cover-pat{position:absolute;inset:0;z-index:1;opacity:.2;pointer-events:none;--pc:var(--art-line)}
+.cover-pat[data-pat="dots"]{background:radial-gradient(var(--pc) 1.4px,transparent 2px) 0 0/14px 14px}
+.cover-pat[data-pat="bigdots"]{background:radial-gradient(var(--pc) 3.5px,transparent 4.2px) 0 0/26px 26px}
+.cover-pat[data-pat="stripes"]{background:repeating-linear-gradient(45deg,var(--pc) 0 1.5px,transparent 1.5px 11px)}
+.cover-pat[data-pat="lines"]{background:repeating-linear-gradient(0deg,var(--pc) 0 1px,transparent 1px 9px)}
+.cover-pat[data-pat="grid"]{background:linear-gradient(var(--pc) 1px,transparent 1px) 0 0/17px 17px,linear-gradient(90deg,var(--pc) 1px,transparent 1px) 0 0/17px 17px}
+.cover-pat[data-pat="lattice"]{background:repeating-linear-gradient(45deg,var(--pc) 0 1px,transparent 1px 13px),repeating-linear-gradient(-45deg,var(--pc) 0 1px,transparent 1px 13px)}
+.cover-pat[data-pat="waves"]{background:radial-gradient(circle at 50% 100%,transparent 55%,var(--pc) 56% 59%,transparent 60%) 0 0/28px 16px}
+.cover-pat[data-pat="check"]{background:conic-gradient(from 90deg at 50% 50%,var(--pc) 25%,transparent 0 50%,var(--pc) 0 75%,transparent 0) 0 0/26px 26px}
+.cover-pat[data-pat="zigzag"]{background:linear-gradient(135deg,var(--pc) 25%,transparent 25%) -10px 0/20px 20px,linear-gradient(225deg,var(--pc) 25%,transparent 25%) -10px 0/20px 20px,linear-gradient(315deg,var(--pc) 25%,transparent 25%) 0 0/20px 20px,linear-gradient(45deg,var(--pc) 25%,transparent 25%) 0 0/20px 20px}
+.cover-pat[data-pat="scales"]{background:radial-gradient(circle at 50% 0,transparent 0 8px,var(--pc) 8px 9.5px,transparent 9.5px) 0 0/19px 11px,radial-gradient(circle at 0 0,transparent 0 8px,var(--pc) 8px 9.5px,transparent 9.5px) 9.5px 5.5px/19px 11px}
+.cover-pat[data-pat="rays"]{background:repeating-conic-gradient(from 0deg at 50% 100%,var(--pc) 0 4deg,transparent 4deg 14deg)}
+.cover-pat[data-pat="rings"]{background:repeating-radial-gradient(circle at 50% 118%,transparent 0 13px,var(--pc) 13px 15px)}
+.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;opacity:0}
+.cover-img.on{opacity:1}
+.cover-ink{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;padding:20px 18px 18px 25px;text-shadow:0 1px 12px rgba(0,0,0,.28)}
+.book.has-img .cover-ink{display:none}
+.cover-kicker{font-size:7.5px;letter-spacing:.19em;color:var(--cover-dim);font-weight:700;text-transform:uppercase}
+.cover-title{margin-top:auto;font-family:var(--serif);font-weight:600;font-size:clamp(17px,12cqw,29px);line-height:1.36;letter-spacing:-.02em;color:var(--cover-ink);white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all}
+.cover-sub{margin-top:9px;font-size:clamp(8px,3.6cqw,10.5px);line-height:1.6;color:var(--cover-soft);white-space:pre-wrap;overflow-wrap:anywhere}
+.cover-foot{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;gap:8px;font-size:7.5px;letter-spacing:.13em;color:var(--cover-dim);text-transform:uppercase}
+body .book.theme-navy{--cover-ink:#F6F1E3;--cover-soft:rgba(246,241,227,.78);--cover-dim:rgba(246,241,227,.6);--art-line:rgba(226,214,170,.5);--art-ink:rgba(226,214,170,.55)}
+body .book.theme-beige{--cover-ink:#241F17;--cover-soft:rgba(36,31,23,.75);--cover-dim:rgba(36,31,23,.5);--art-line:rgba(140,104,52,.28);--art-ink:rgba(140,104,52,.34)}
+.book.theme-navy .cover{background:linear-gradient(158deg,#26296B 0%,#171A48 46%,#0A0C26 100%)}
+.book.theme-beige .cover{background:linear-gradient(158deg,#FBF3E1 0%,#F0E3C8 60%,#E4D3B0 100%)}
+.book.theme-beige .cover-ink{text-shadow:0 1px 10px rgba(255,255,255,.35)}
+.art-orbit{background:repeating-radial-gradient(circle at 76% 20%,var(--art-ink) 0 1px,transparent 1.3px 27px)}
+.art-circuit{background:repeating-linear-gradient(0deg,var(--art-line) 0 1px,transparent 1px 26px),repeating-linear-gradient(90deg,var(--art-line) 0 1px,transparent 1px 26px)}
+.art-wave{background:repeating-radial-gradient(ellipse 120% 62% at 50% 116%,var(--art-ink) 0 1px,transparent 1px 21px)}
+.art-peak{background:linear-gradient(135deg,transparent 48.2%,var(--art-line) 48.6%,transparent 49%),linear-gradient(45deg,transparent 48.2%,var(--art-line) 48.6%,transparent 49%);background-size:110px 110px;background-position:0 0,55px 55px}
+.art-grain{background:repeating-linear-gradient(116deg,var(--art-line) 0 1px,transparent 1px 6px)}
+.art-branch{background:radial-gradient(circle at 14% 86%,var(--art-ink) 0 2px,transparent 2.6px),radial-gradient(circle at 38% 62%,var(--art-ink) 0 2px,transparent 2.6px),radial-gradient(circle at 63% 38%,var(--art-ink) 0 2px,transparent 2.6px),radial-gradient(circle at 87% 13%,var(--art-ink) 0 2px,transparent 2.6px),linear-gradient(52deg,transparent 49.7%,var(--art-line) 49.9%,var(--art-line) 50.1%,transparent 50.3%)}
+
+.paperwrap{width:100%;display:flex;justify-content:center}
+.paper{container-type:inline-size;position:relative;width:100%;max-width:390px;min-height:530px;background:#FFFCF5;color:#241F18;border-radius:2px;padding:28px 25px 22px;font-family:var(--serif);display:flex;flex-direction:column;box-shadow:0 26px 54px -20px rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.2)}
+.paper::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(90deg,rgba(0,0,0,.16),transparent);border-radius:2px 0 0 2px}
+.paper.theme-beige{background:#FFFBF0}
+.paper-runner{display:flex;justify-content:space-between;font-size:7.5px;letter-spacing:.16em;color:#8C8272;border-bottom:1px solid #E6DDC9;padding-bottom:9px;text-transform:uppercase}
+.paper-title{font-size:clamp(19px,6.6cqw,25px);line-height:1.5;margin:24px 0 12px;font-weight:600;letter-spacing:-.02em;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all}
+.paper-body{font-size:15px;line-height:2.02;white-space:pre-wrap;overflow-wrap:anywhere;flex:1;color:#2B251C}
+.paper-body.toc{white-space:normal;line-height:1.5;margin-top:6px}
+.tocrow{display:flex;align-items:baseline;gap:9px;padding:9px 0;font-size:13px;border-bottom:1px solid #F0E8D8}
+.tocrow:last-child{border-bottom:0}
+.tocno{font-size:9.5px;color:#9A8F7C;width:18px;flex:none;font-variant-numeric:tabular-nums}
+.toctitle{color:#2B251C}
+.tocdots{flex:1;border-bottom:1px dotted #D5C9B2;transform:translateY(-3px)}
+.paper-foot{display:flex;justify-content:space-between;gap:10px;font-size:8px;color:#8C8272;border-top:1px solid #E6DDC9;padding-top:9px;margin-top:16px;letter-spacing:.04em}
+.pane-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 2px 0}
+.pane-nav button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 10px;font-size:10.5px;color:var(--ink-2);font-weight:600}
+.pane-nav button:hover{border-color:rgba(24,24,27,.22)}
+.pane-nav button:disabled{opacity:.35;cursor:not-allowed}
+#pageLabel{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pane-chapters{display:flex;gap:5px;overflow:auto;padding:9px 2px 0;margin-top:2px;scrollbar-width:none}
+.pane-chapters::-webkit-scrollbar{display:none}
+.pchip{white-space:nowrap;font-size:10px;padding:4px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+.pchip.active{background:var(--ink);border-color:var(--ink);color:#FAF8F4}
+
+/* mobile chapter strip */
+.strip{display:none;gap:5px;overflow:auto;padding:0 0 12px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.schip{white-space:nowrap;font-size:11px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted);max-width:190px;overflow:hidden;text-overflow:ellipsis}
+.schip.active{background:var(--indigo-soft);border-color:#C9C4F5;color:#211D63;font-weight:700}
+
+/* toast */
+.toastbar{position:fixed;left:50%;bottom:22px;transform:translate(-50%,18px);display:flex;align-items:center;gap:14px;max-width:calc(100vw - 28px);background:#18181B;color:#FAF8F4;border-radius:10px;padding:11px 15px;font-size:12px;box-shadow:0 14px 34px rgba(0,0,0,.32);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:6000}
+.toastbar.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toastbar button{color:#C9C2FF;font-weight:700;font-size:12px;white-space:nowrap}
+
+/* modals */
+.modal{position:fixed;inset:0;z-index:5000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(24,24,27,.46);backdrop-filter:blur(3px)}
+.modal.open{display:flex}
+.dialog{background:#fff;border-radius:16px;width:min(860px,96vw);max-height:88vh;overflow:auto;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.dialog.small{width:min(420px,94vw);padding:24px}
+.dial-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:13px;margin-bottom:14px;border-bottom:1px solid var(--line-soft)}
+.dial-head h2{font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:3px}
+.dial-head p{font-size:11.5px;color:var(--muted)}
+.xbtn{width:30px;height:30px;border-radius:8px;color:var(--muted);font-size:15px;display:grid;place-items:center;flex:none}
+.xbtn:hover{background:#F2EEE6;color:var(--ink)}
+.guidelayout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:20px}
+.guidenav{display:flex;flex-direction:column;gap:3px}
+.guidenav button{text-align:left;font-size:11.5px;padding:9px 10px;border-radius:8px;color:var(--ink-2);display:flex;gap:7px}
+.guidenav button span{color:var(--faint);font-size:9.5px;font-variant-numeric:tabular-nums;padding-top:1px}
+.guidenav button:hover{background:#F7F4ED}
+.guidenav button.active{background:var(--indigo-soft);color:#211D63;font-weight:700}
+.guidebody{font-size:13px;line-height:1.85;color:var(--ink-2);white-space:pre-wrap;padding-right:4px}
+.guidebody h3{font-family:var(--serif);font-size:17px;margin-bottom:9px;color:var(--ink);white-space:normal}
+.cf-body{font-size:12.5px;color:var(--ink-2);line-height:1.75}
+.cf-body b{color:var(--ink)}
+.cf-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:20px}
+
+/* mobile menu sheet */
+.sheet-bg{position:fixed;inset:0;background:rgba(24,24,27,.42);opacity:0;pointer-events:none;transition:opacity .25s;z-index:4990}
+.sheet-bg.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:4995;background:#fff;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(112%);transition:transform .28s cubic-bezier(.2,.8,.25,1);box-shadow:0 -12px 40px rgba(0,0,0,.28);display:none}
+.sheet.open{transform:none}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sheet-head b{font-family:var(--serif);font-size:16px}
+.sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sheet-grid .btn{justify-content:flex-start;padding:11px 12px;font-size:12px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1240px){
+  .app{grid-template-columns:212px minmax(0,1fr) minmax(320px,360px)}
+  .studio-scroll{padding:20px 20px 64px}
+}
+@media (max-width:1040px){
+  .app{grid-template-columns:minmax(0,1fr) minmax(320px,350px)}
+  .sidebar{display:none}
+  .studio-scroll>*{max-width:720px}
+}
+@media (max-width:900px){
+  .app{display:block;height:auto;overflow:visible}
+  .topbar{padding:9px 13px;gap:8px;position:static}
+  .crumb{display:none}
+  .brand-mini{display:flex!important;align-items:center;gap:7px;font-family:var(--serif);font-size:14px;font-weight:600;letter-spacing:-.01em}
+  .brand-mini i{width:22px;height:22px;border-radius:6px;background:linear-gradient(145deg,#1E1B4B,#3730A3);display:grid;place-items:center;font-style:normal;font-size:10px;color:#F5F1E8}
+  .save{font-size:10px;padding:3px 8px}
+  .save-time{display:none}
+  .top-actions .btn{display:none}
+  .top-actions #menuBtn{display:inline-flex}
+  .seg{display:flex;position:sticky;top:var(--jw-h);z-index:40;background:rgba(250,248,244,.96);backdrop-filter:blur(8px);padding:8px 13px 9px;gap:4px;border-bottom:1px solid var(--line)}
+  .seg-btn{flex:1;padding:8px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--muted)}
+  .seg-btn.active{background:var(--ink);color:#FAF8F4}
+  .studio-scroll{padding:14px 13px 64px;overflow:visible}
+  .studio-scroll>*{max-width:none}
+  .intro{padding:4px 2px 16px}
+  .intro h1{font-size:24px}
+  .intro-sub{font-size:12px}
+  .stats{gap:7px;margin-top:0}
+  .stat{padding:9px 10px}
+  .stat b{font-size:18px}
+  .stat em{display:none}
+  .intro .eyebrow,.intro h1,.intro-sub{display:none}
+  .intro{padding:2px 2px 10px}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card{padding:16px 15px;border-radius:13px;margin-bottom:11px}
+  .card-head h2{font-size:16px}
+  .editorcard{order:3}
+  .bookinfo{order:2}
+  .covercard{order:4}
+  .footcard{order:5}
+  .strip{display:flex;order:2}
+  .intro{order:1}
+  .previewpane{border-left:0;padding:10px 12px 12px;min-height:0;overflow:hidden}
+  body[data-tab="preview"] .previewpane{height:calc(100dvh - var(--jw-h) - var(--mhead,113px));display:flex}
+  body[data-tab="write"] .previewpane{display:none}
+  body[data-tab="preview"] .studio-scroll{display:none}
+  body[data-tab="preview"] .strip{display:none}
+  .stage{min-height:0;flex:1;padding:16px 8px 20px}
+  .book{width:min(300px,80%)}
+  .paper{min-height:480px}
+  #chapterText{min-height:260px;font-size:16px}
+  .sheet{display:block}
+  .guidelayout{display:block}
+  .guidenav{flex-direction:row;overflow:auto;padding-bottom:9px;margin-bottom:12px;gap:5px}
+  .guidenav button{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+  .guidenav button span{display:none}
+  .toastbar{bottom:16px}
+  .dialog{padding:17px}
+}
+@media (max-width:420px){
+  .two{grid-template-columns:1fr}
+  .intro h1{font-size:22px}
+  .cover-title{font-size:clamp(16px,11.5cqw,26px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+<style>
+/* ==== JessieWorks home bar (added) ==== */
+:root{--jw-h:34px}
+@media (max-width:720px){:root{--jw-h:32px}}
+.jw-home{position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;align-items:center;justify-content:center;gap:7px;
+height:var(--jw-h);background:rgba(41,34,62,.97);color:#fff !important;font-family:-apple-system,BlinkMacSystemFont,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+font-size:12.5px;font-weight:600;letter-spacing:.01em;line-height:1;text-decoration:none !important;box-shadow:0 1px 0 rgba(0,0,0,.06);
+-webkit-tap-highlight-color:transparent}
+.jw-home:hover{background:rgba(63,52,95,1)}
+.jw-home:focus-visible{outline:2px solid #a78bfa;outline-offset:-3px}
+.jw-home span.jw-arw{font-size:13.5px;line-height:1;display:inline-block;transform:translateY(-.5px)}
+@media (max-width:720px){.jw-home{font-size:12px}}
+
+body{padding-top:var(--jw-h) !important}
+.app{min-height:calc(100vh - var(--jw-h)) !important}
+</style>
+</head>
+<body data-tab="write">
+<a class="jw-home" href="https://jessieworks.com/" target="_top" rel="noopener" aria-label="JessieWorks 홈으로 이동"><span class="jw-arw" aria-hidden="true">←</span><span>JessieWorks 홈으로</span></a>
+
+<div class="app">
+
+  <aside class="sidebar" aria-label="작업실 메뉴">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">▤</span>
+      <div><strong>전자책 작업실</strong><small>EDITORIAL BOOK STUDIO</small></div>
+    </div>
+    <div class="side-cap">OUTLINE · 목차</div>
+    <nav class="outline" id="outline"></nav>
+    <button class="side-add" id="addChapterSide" data-act="add" type="button">＋ 챕터 추가</button>
+    <div class="side-progress">
+      <div class="sp-row"><span>집필 진행률</span><b id="sidePct">0%</b></div>
+      <div class="bar"><i id="sideBar"></i></div>
+      <div class="sp-meta"><span id="sideChars">0자</span><span>목표 5,000자</span></div>
+    </div>
+    <div class="side-actions">
+      <button class="side-btn" data-act="new" type="button">＋ 새 프로젝트</button>
+      <button class="side-btn" data-act="ai" type="button">☷ AI 연결 설정</button>
+      <button class="side-btn" data-act="guide" type="button">ⓘ 이용 가이드</button>
+    </div>
+  </aside>
+
+  <main class="studio">
+    <header class="topbar" id="topbar">
+      <div class="brand-mini" style="display:none"><i>▤</i><span>전자책 작업실</span></div>
+      <div class="crumb"><span>워크스페이스</span><span aria-hidden="true">›</span><strong>새 전자책</strong></div>
+      <div class="save" id="saveBadge" title="작성 내용은 이 브라우저에 자동 저장됩니다"><i class="dot"></i><span id="saveState">자동 저장 켜짐</span><span class="save-time" id="saveTime"></span></div>
+      <div class="top-actions">
+        <button class="btn ghost" id="exampleBtn" data-act="example" type="button">▤ 예시 살펴보기</button>
+        <button class="btn" id="htmlBtn" data-act="html" type="button" title="HTML로 내려받기">HTML</button>
+        <button class="btn" id="txtBtn" data-act="txt" type="button" title="TXT로 내려받기">TXT</button>
+        <button class="btn" id="jsonBtn" data-act="json" type="button" title="백업 JSON 내려받기">백업</button>
+        <button class="btn icon" id="menuBtn" type="button" aria-label="더보기 메뉴">⋯</button>
+      </div>
+    </header>
+
+    <div class="seg" role="tablist" aria-label="화면 전환">
+      <button class="seg-btn active" data-tab="write" role="tab" aria-selected="true" type="button">집필</button>
+      <button class="seg-btn" data-tab="preview" role="tab" aria-selected="false" type="button">미리보기</button>
+    </div>
+
+    <div class="studio-scroll" id="studioScroll">
+      <div class="intro">
+        <p class="eyebrow">EDITORIAL WORKSPACE · NEW PROJECT</p>
+        <h1>쓰는 사람의 책상</h1>
+        <p class="intro-sub">아이디어를 정리하고 한 권의 책으로 완성하세요. 챕터를 쓸수록 표지와 내지가 오른쪽에서 함께 자랍니다. 작성 내용은 이 브라우저에 자동 저장됩니다.</p>
+        <div class="stats">
+          <div class="stat"><span>총 글자</span><b id="statChars">0</b><small>자</small></div>
+          <div class="stat"><span>예상 완독</span><b id="statTime">약 0분</b><em>한국어 분당 500자 기준</em></div>
+          <div class="stat"><span>목표 달성</span><b id="statPct">0%</b><em>미니 전자책 5,000자 기준</em></div>
+        </div>
+        <div class="intro-bar"><div class="bar"><i id="introBar"></i></div></div>
+      </div>
+
+      <div class="strip" id="chapterStrip" aria-label="챕터 바로가기"></div>
+
+      <section class="card bookinfo">
+        <div class="card-head"><h2>책 정보</h2><span class="en">BOOK INFO</span></div>
+        <input class="input title mb" id="bookTitle" placeholder="전자책 제목을 입력하세요" aria-label="전자책 제목">
+        <input class="input mb" id="bookSub" placeholder="부제 — 책을 소개하는 한 문장" aria-label="부제">
+        <div class="two">
+          <div><div class="flabel">AUTHOR · 저자</div><input class="input" id="author" placeholder="저자명" aria-label="저자"></div>
+          <div><div class="flabel">CATEGORY · 분야</div><input class="input" id="category" placeholder="AI · 실무 생산성" aria-label="분야"></div>
+        </div>
+      </section>
+
+      <section class="card covercard">
+        <div class="card-head"><h2>표지 디자인</h2><span class="en">COVER DESIGN</span></div>
+        <div class="flabel">표지 이미지</div>
+        <div class="row" style="flex-wrap:wrap;gap:7px">
+          <label class="btn" for="coverFile">▧ 그림 올리기</label>
+          <button class="btn ghost" id="clearCover" type="button">이미지 비우기</button>
+        </div>
+        <input type="file" id="coverFile" accept="image/png,image/jpeg,image/webp" hidden>
+        <p class="hint">PNG · JPG · WEBP · 2MB 이하 · 세로 3:4 권장. 올린 이미지는 이 브라우저에만 저장됩니다.</p>
+        <div class="flabel" style="margin-top:14px">COVER STYLE · 스타일</div>
+        <div class="chips" id="chips">
+          <button class="chip" data-style="궤도" type="button">궤도</button>
+          <button class="chip active" data-style="회로" type="button">회로</button>
+          <button class="chip" data-style="물결" type="button">물결</button>
+          <button class="chip" data-style="봉우리" type="button">봉우리</button>
+          <button class="chip" data-style="결" type="button">결</button>
+          <button class="chip" data-style="가지" type="button">가지</button>
+        </div>
+        <div class="two" style="margin-top:14px">
+          <div><div class="flabel">THEME · 테마</div>
+            <select class="input" id="theme" aria-label="표지 테마">
+              <option value="navy">딥 인디고 (블루프린트)</option>
+              <option value="beige">페이퍼 크림</option>
+            </select>
+          </div>
+          <div><div class="flabel">BODY SIZE · 본문 크기 <span id="sizeText">15</span> px</div>
+            <input type="range" min="12" max="22" value="15" id="fontSize" class="range" aria-label="본문 글자 크기">
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <div class="flabel">PATTERN · 표지 무늬</div>
+          <select class="input" id="pat" aria-label="표지 무늬"></select>
+          <p class="hint">표지 위에 은은한 무늬를 겹칩니다. 선택은 이 브라우저에 저장됩니다.</p>
+        </div>
+        <details class="acc">
+          <summary>표지 만들기 프롬프트</summary>
+          <div class="inner">
+            <textarea class="input" id="coverPrompt" style="min-height:120px;font-size:12.5px;line-height:1.7" placeholder="표지 이미지 제작에 사용할 프롬프트를 적어 두세요."></textarea>
+            <div class="row" style="margin-top:9px">
+              <button class="btn" id="copyPrompt" type="button">프롬프트 복사</button>
+              <span class="hint" style="margin:0">AI 이미지 생성은 연결되어 있지 않습니다.</span>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="card editorcard" id="editorCard">
+        <div class="card-head"><h2>원고</h2><span class="en">MANUSCRIPT</span><span class="right" id="chapterStep">01 / 01</span></div>
+        <div class="starters-block">
+          <div class="sb-head"><b>목차 뼈대</b><span>한 번 누르면 4장 구조가 채워집니다</span></div>
+          <div class="starters" id="starters"></div>
+        </div>
+        <div class="row chapter-bar">
+          <select class="input grow" id="chapterSelect" aria-label="챕터 선택"></select>
+          <button class="btn" id="addChapter" type="button">＋ 챕터</button>
+          <button class="btn" id="deleteChapter" type="button">삭제</button>
+        </div>
+        <div class="flabel">CHAPTER TITLE · 챕터 제목</div>
+        <input class="input" id="chapterTitle" placeholder="챕터 제목">
+        <div class="flabel" style="margin-top:12px">BODY · 본문</div>
+        <textarea class="input" id="chapterText" placeholder="첫 문장을 적어 보세요. 막막하면 위의 목차 뼈대를 먼저 골라도 좋습니다."></textarea>
+        <div class="editor-foot"><span id="wordCount">0자</span><span>이 책 전체 <b id="totalChars">0</b>자 · 목표 5,000자</span></div>
+      </section>
+
+      <section class="card footcard">
+        <div class="row" style="align-items:flex-end;gap:14px;flex-wrap:wrap">
+          <div class="grow" style="min-width:200px"><div class="flabel">AI · 내 ChatGPT로 쓰기</div>
+            <select class="input" id="gptTask" aria-label="ChatGPT에 맡길 일">
+              <option value="draft">이 챕터 초안 쓰기</option>
+              <option value="continue">이어서 쓰기</option>
+              <option value="polish">문장 다듬기</option>
+            </select>
+          </div>
+          <div class="grow" style="min-width:200px"><div class="flabel">EXPORT · 내보내기</div>
+            <div class="row" style="gap:6px">
+              <button class="btn grow" data-act="html" type="button">HTML</button>
+              <button class="btn grow" data-act="txt" type="button">TXT</button>
+              <button class="btn grow" data-act="json" type="button">백업</button>
+            </div>
+          </div>
+        </div>
+        <div class="row" style="gap:6px;margin-top:10px">
+          <button class="btn primary grow" id="gptOpen" type="button">✧ ChatGPT에서 쓰기</button>
+          <button class="btn grow" id="gptPaste" type="button">⤓ 답 붙여넣기</button>
+        </div>
+        <button class="btn wide" id="generate" type="button">미리보기 새로 고침</button>
+        <p class="quiet">이 브라우저에 로그인된 <b>내 ChatGPT</b>가 새 탭에서 열립니다. 답을 복사한 뒤 「답 붙여넣기」를 누르세요. API 키는 받거나 저장하지 않습니다. PDF는 내려받은 HTML을 열어 인쇄 → PDF 저장으로 만드세요.</p>
+      </section>
+    </div>
+  </main>
+
+  <aside class="previewpane" id="previewPane" aria-label="실시간 책 미리보기">
+    <div class="pane-top">
+      <span class="pane-label">LIVE PREVIEW</span>
+      <div class="viewtoggle" role="group" aria-label="표지와 내지 전환">
+        <button data-view="cover" class="active" type="button">표지</button>
+        <button data-view="page" type="button">내지</button>
+      </div>
+      <button class="pane-icon" id="fullscreen" type="button" aria-label="미리보기 확대">⛶</button>
+    </div>
+    <div class="stage" id="stage">
+      <div class="bookstage" id="bookStage">
+        <div class="book theme-navy" id="book">
+          <div class="spine"><span id="spineTitle"></span></div>
+          <div class="cover">
+            <div class="cover-art art-circuit" id="coverArt"></div>
+            <div class="cover-pat" id="coverPat" data-pat="dots"></div>
+            <img class="cover-img" id="coverImg" alt="업로드한 표지 이미지">
+            <div class="cover-ink">
+              <div class="cover-kicker" id="coverKicker">E-BOOK</div>
+              <h2 class="cover-title" id="coverTitle"></h2>
+              <p class="cover-sub" id="coverSub"></p>
+              <div class="cover-foot"><span id="coverAuthor"></span><span>NO. 001</span></div>
+            </div>
+          </div>
+          <div class="pages" aria-hidden="true"></div>
+        </div>
+        <div class="book-shadow" aria-hidden="true"></div>
+      </div>
+      <div class="paperwrap hidden" id="paperWrap">
+        <article class="paper theme-navy" id="paper">
+          <div class="paper-runner"><span id="paperKicker"></span><span id="paperNo"></span></div>
+          <h2 class="paper-title" id="paperTitle"></h2>
+          <div class="paper-body" id="paperText"></div>
+          <div class="paper-foot"><span id="paperFooter"></span><span id="paperPage"></span></div>
+        </article>
+      </div>
+    </div>
+    <div class="pane-nav">
+      <button id="prev" type="button">← 이전</button>
+      <span id="pageLabel">표지</span>
+      <button id="next" type="button">다음 →</button>
+    </div>
+    <div class="pane-chapters" id="previewChapters"></div>
+  </aside>
+</div>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="menuSheet" role="dialog" aria-label="작업 메뉴">
+  <div class="sheet-head"><b>작업 메뉴</b><button class="xbtn" id="menuClose" type="button" aria-label="닫기">✕</button></div>
+  <div class="sheet-grid">
+    <button class="btn" data-act="example" type="button">▤ 예시 살펴보기</button>
+    <button class="btn" data-act="new" type="button">＋ 새 프로젝트</button>
+    <button class="btn" data-act="html" type="button">⇩ HTML 내려받기</button>
+    <button class="btn" data-act="txt" type="button">⇩ TXT 내려받기</button>
+    <button class="btn" data-act="json" type="button">⇩ 백업 (JSON)</button>
+    <button class="btn" data-act="ai" type="button">☷ AI 연결 설정</button>
+    <button class="btn" data-act="guide" type="button">ⓘ 이용 가이드</button>
+    <button class="btn" data-act="preview" type="button">◫ 미리보기 열기</button>
+  </div>
+</div>
+
+<div class="modal" id="guideModal" role="dialog" aria-modal="true" aria-label="이용 가이드">
+  <div class="dialog">
+    <div class="dial-head">
+      <div><h2>이용 가이드</h2><p>문서 한 뭉치를 전자책 한 권으로</p></div>
+      <button class="xbtn" id="closeGuide" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="guidelayout">
+      <div class="guidenav" id="guideNav"></div>
+      <div class="guidebody" id="guideBody"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-label="안내">
+  <div class="dialog small">
+    <div class="dial-head"><div><h2 id="infoTitle">안내</h2></div><button class="xbtn" id="infoClose" type="button" aria-label="닫기">✕</button></div>
+    <div class="cf-body" id="infoBody"></div>
+    <div class="cf-actions"><button class="btn primary" id="infoOk" type="button">확인</button></div>
+  </div>
+</div>
+
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-label="확인">
+  <div class="dialog small">
+    <div class="dial-head"><div><h2 id="cfTitle">확인</h2></div></div>
+    <div class="cf-body" id="cfBody"></div>
+    <div class="cf-actions">
+      <button class="btn" id="cfCancel" type="button">취소</button>
+      <button class="btn primary" id="cfOk" type="button">확인</button>
+    </div>
+  </div>
+</div>
+
+<div class="toastbar" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastAction" class="hidden" type="button"></button></div>
+
+<script>
+(function(){
+'use strict';
+var KEY='ebook-studio-v2', TARGET=5000, CPM=500;
+var STYLES=['궤도','회로','물결','봉우리','결','가지'];
+var PATTERNS=[['none','없음'],['dots','점'],['bigdots','큰 점'],['stripes','줄무늬'],['lines','가로줄'],['grid','격자'],['lattice','마름모'],['waves','물결'],['check','체크'],['zigzag','지그재그'],['scales','비늘'],['rays','빛줄기'],['rings','동심원']];
+var PAT_KEY='ebook-pat';
+var pat='dots';
+try{pat=localStorage.getItem(PAT_KEY)||'dots'}catch(e){}
+if(!PATTERNS.some(function(p){return p[0]===pat}))pat='dots';
+var SLUG={'궤도':'orbit','회로':'circuit','물결':'wave','봉우리':'peak','결':'grain','가지':'branch'};
+var OLD={title:'통찰하는 기계, 질문하는 리더',subtitle:'AI 시대, 리더의 새로운 역할을 탐구하다',author:'YVETTE RAYE'};
+
+var SAMPLE={
+  title:'혼자 일하지 않는 시대',
+  subtitle:'AI와 함께 하루의 밀도를 바꾸는 실무자의 기록',
+  author:'Jessie',
+  category:'AI · 실무 생산성',
+  style:'궤도', theme:'navy', fontSize:15, cover:'',
+  coverPrompt:'딥 인디고(#1B1F4B) 바탕에 은은한 금빛 궤도선이 흐르는 미니멀 에디토리얼 표지. 가운데에 세리프 제목 「혼자 일하지 않는 시대」, 그 아래 작은 부제와 저자 이름. 사물이나 인물 없이 여백과 선만으로 구성하고 종이 질감의 그레인을 살린다. 세로 3:4, 고급 단행본 느낌.',
+  chapters:[
+    {title:'혼자 일한다는 착각', text:[
+      '우리는 오랫동안 "혼자 끝내는 사람"을 실력의 증표로 여겨 왔다. 회의실을 나와 노트북을 열고, 누구에게도 묻지 않고 초안을 완성하는 사람. 그런 사람을 유능하다고 불렀다.',
+      '그런데 하루를 곱씹어 보면, 나는 한 번도 혼자 일한 적이 없었다. 아침에 읽은 뉴스레터가 문제를 다시 정의했고, 동료가 던진 한마디가 문장의 방향을 바꿨고, 어제의 실패가 오늘의 순서를 정해 주었다. 일은 늘 누군가와 함께 굴러갔다. 다만 그 누군가가 회의실에 없었을 뿐이다.',
+      'AI가 일상에 들어온 뒤로 이 사실은 더 또렷해졌다. 빈 화면을 붙잡고 씨름하는 대신, 나는 무엇을 물을지 고민하는 시간을 갖게 되었다. 초안을 만드는 일은 빨라졌지만, 무엇을 쓰고 무엇을 버릴지 정하는 일은 여전히 내 몫으로 남았다.',
+      '그래서 요즘 나는 "혼자 일한다"는 말을 조금 다르게 쓴다. 정확히는, 나와 함께 일하는 것들의 목록을 의식한다. 검색창, 메모장, 낯선 사람의 글, 그리고 조용히 대답을 기다리는 AI. 그 목록이 길어질수록 내 하루는 오히려 정돈되었다.',
+      '혼자 일하지 않는 시대의 실력은 혼자 해내는 힘이 아니라, 함께 굴러가게 만드는 감각이다. 누구에게 무엇을 물을지 알고, 돌아온 답을 내 언어로 다시 쓸 수 있는 사람. 이 책은 그 감각을 하루의 습관으로 바꾸는 기록이다.'
+    ].join('\n\n')},
+    {title:'하루를 설계하는 세 가지 루틴', text:[
+      '좋은 하루는 거창한 결심에서 시작되지 않는다. 아침에 딱 한 문장을 정하는 데서 시작된다. "오늘 이 문장 하나만 써도 성공이다"라고 말할 수 있는 문장 말이다.',
+      '나는 아침 10분을 이렇게 쓴다. 어제 남긴 메모를 훑고, 오늘 반드시 끝낼 일 하나를 고르고, 그것을 AI에게 설명하듯 한 문단으로 적는다. 설명하다 보면 막연했던 일이 구체적인 순서로 바뀐다. 이때 AI는 정답을 주는 사람이 아니라, 내 생각을 말하게 만드는 질문 상대다.',
+      '오전에는 90분짜리 몰입 블록을 하나 둔다. 알림을 끄고, 창은 하나만 띄우고, 시작 전에 끝낼 결과물을 한 줄로 적어 둔다. AI에게 조사를 맡길 때도 기준은 같다. 무엇을 알고 싶은지를 먼저 적고, 돌아온 답은 초안으로만 쓴다. 판단은 내가 한다.',
+      '저녁 5분은 회고로 닫는다. 세 줄이면 충분하다. 잘된 것 하나, 막힌 것 하나, 내일 물어볼 것 하나. 이 세 줄이 쌓이면 한 달 뒤의 내가 훨씬 덜 헤맨다. 기록은 기억을 대신하는 게 아니라, 다음 질문을 만들어 준다.',
+      '루틴의 목적은 나를 기계처럼 만드는 것이 아니다. 매일 반복되는 결정을 줄여서, 정말 중요한 판단에 쓸 힘을 남기는 것이다.'
+    ].join('\n\n')},
+    {title:'대체되지 않는 사람의 조건', text:[
+      'AI가 잘하는 일은 빠르게, 빠짐없이, 여러 번 해내는 일이다. 초안, 요약, 번역, 분류, 형식 맞추기. 이 목록은 앞으로 더 길어질 것이다. 그래서 무엇을 잘하느냐만으로는 나를 설명하기 어려워졌다.',
+      '대신 남는 질문이 있다. 무엇을 만들지 아는가. 같은 재료로 무엇을 다르게 만들 수 있는가. 그 결과에 누구의 이름으로 책임질 수 있는가.',
+      '판단은 정보가 아니라 경험에서 온다. 어떤 고객이 화를 냈을 때, 어떤 문장이 통했을 때, 어떤 제안을 거절해야 했을 때. 그 장면들을 겪어 본 사람만이 AI가 내놓은 그럴듯한 답 중에서 쓸 것과 버릴 것을 가른다.',
+      '취향도 비슷하다. 취향은 많은 것을 보고 좋은 것을 오래 곱씹은 사람에게 남는 잔향이다. AI는 평균을 잘 만들지만, 평균에서 한 걸음 비켜선 문장은 사람이 놓아야 한다.',
+      '마지막은 관계다. 함께 일하고 싶은 사람, 다시 연락하고 싶은 사람, 내 말을 믿어 주는 사람. 이 목록은 어떤 모델로도 대신 만들 수 없다. 결국 대체되지 않는 사람은 도구를 잘 쓰는 사람이 아니라, 도구를 쓰면서도 사람에게 돌아오는 사람이다.'
+    ].join('\n\n')}
+  ]
+};
+
+var STARTERS=[
+  {label:'실무 가이드', n:'4장', titles:['왜 지금, 이 도구인가','준비: 환경과 습관','실전: 하루를 바꾸는 세 가지 루틴','다음 단계: 나만의 시스템']},
+  {label:'에세이·브랜딩북', n:'4장', titles:['프롤로그: 시작은 작게','기억에 남는 한 문장','브랜드의 온도','에필로그: 오래 남는 것']},
+  {label:'강의·워크북', n:'4장', titles:['오리엔테이션','1교시: 핵심 개념','2교시: 실습 과제','정리와 다음 과제']}
+];
+
+var GUIDE=[
+  ['시작하기','책 제목과 부제, 저자를 입력하고 챕터를 작성하세요. 입력하는 즉시 이 브라우저에 자동 저장되고, 오른쪽 미리보기도 함께 바뀝니다.\n\n새 프로젝트를 시작하면 화면의 원고가 새로 바뀝니다. 필요하면 먼저 ⇩ 백업(JSON)으로 저장하세요. 방금 바꾼 경우에는 화면 아래 실행 취소로 되돌릴 수 있습니다.'],
+  ['목차 뼈대','원고 영역 위의 목차 뼈대 칩(실무 가이드·에세이·강의 워크북)을 누르면 빈 챕터 제목 4개가 한 번에 채워집니다.\n\n이미 쓴 내용이 있으면 확인 창이 먼저 뜨고, 적용한 뒤에도 실행 취소로 이전 구성을 되돌릴 수 있습니다.'],
+  ['집필 진행률','상단에 총 글자 수와 예상 완독 시간(한국어 분당 500자 기준), 목표 5,000자 대비 진행률이 표시됩니다. 챕터별 글자 수도 목차와 편집기 아래에서 확인할 수 있습니다.'],
+  ['자료 넣기','원고를 챕터별로 직접 붙여 넣으세요. 표지는 PNG·JPG·WEBP 이미지를 2MB 이하로 올릴 수 있습니다.\n\n현재 버전은 PDF·DOCX·PPTX의 자동 원문 추출 기능을 제공하지 않습니다.'],
+  ['목차','챕터 추가·삭제 버튼으로 목차를 만들고, 왼쪽 아웃라인이나 선택 목록에서 편집할 장을 고르세요. 목차는 미리보기에 자동으로 반영됩니다.'],
+  ['디자인','표지 스타일 6종(궤도·회로·물결·봉우리·결·가지)과 테마 2종, 본문 글자 크기를 고를 수 있습니다. 선택한 표지는 책등과 종이 질감이 있는 3D 모형으로 미리 보입니다.'],
+  ['미리보기','오른쪽 패널에서 표지와 내지를 전환하고 이전·다음으로 페이지를 넘겨 확인합니다. ⛶ 버튼으로 미리보기를 확대할 수 있습니다. 모바일에서는 상단의 집필·미리보기 탭으로 오갑니다.'],
+  ['내려받기 · 인쇄','HTML, TXT, 백업 JSON 파일을 내려받을 수 있습니다. PDF는 내려받은 HTML을 브라우저에서 열어 인쇄 → PDF로 저장하세요. 웹 배포는 별도 과정입니다.'],
+  ['AI 연결 (내 ChatGPT)','원고 아래 「AI · 내 ChatGPT로 쓰기」에서 할 일(초안 쓰기·이어서 쓰기·문장 다듬기)을 고르고 「ChatGPT에서 쓰기」를 누르세요. 이 브라우저에 로그인된 각자의 ChatGPT가 새 탭에서 열리고, 책 제목·목차·지금 챕터를 담은 요청문이 채워집니다.\n\n요청문이 보이지 않으면 입력창에 붙여넣기(Ctrl+V)만 하면 됩니다. 요청문은 미리 복사해 둡니다.\n\nChatGPT의 답을 복사한 뒤 「답 붙여넣기」를 누르면 지금 챕터 본문에 들어갑니다. 본문이 있으면 바꿀지, 뒤에 이어 붙일지 묻습니다.\n\nAPI 키는 받거나 저장하지 않습니다. ChatGPT 사용량과 요금은 각자의 ChatGPT 계정 기준입니다.'],
+  ['안 되는 것들','스캔한 PDF는 자동으로 읽지 못하고, 이미지·도형·발표자 노트 등 원본 문서 레이아웃도 가져오지 않습니다.\n\nHWP와 오래된 바이너리 PPT는 지원하지 않으며, 암호가 걸린 파일은 원본에서 먼저 해제해야 합니다. 유튜브 주소만으로 자막을 가져오지 않습니다.\n\nAI가 작성한 내용은 원본과 대조해야 합니다. 특히 배포 자료라면 출처와 사실을 반드시 검토하세요.']
+];
+
+var data=loadData();
+var current=0, page='cover', view='cover', guideIdx=0, undoState=null, confirmResolve=null, toastTimer=null, toastCb=null, menuOpen=false;
+
+function $(id){return document.getElementById(id)}
+function $$(sel,root){return Array.prototype.slice.call((root||document).querySelectorAll(sel))}
+function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function pad(n){return String(n).padStart(2,'0')}
+function fmt(n){return Number(n||0).toLocaleString('ko-KR')}
+function blank(first){return {title:'',subtitle:'',author:'',category:'',style:'회로',theme:'navy',fontSize:15,cover:'',coverPrompt:'',chapters:[{title:first||'',text:''}],savedAt:null}}
+
+function normalize(r){
+  var d=blank('');
+  if(typeof r.title==='string')d.title=r.title;
+  if(typeof r.subtitle==='string')d.subtitle=r.subtitle;
+  if(typeof r.author==='string')d.author=r.author;
+  if(typeof r.category==='string')d.category=r.category;
+  if(STYLES.indexOf(r.style)>=0)d.style=r.style;
+  if(r.theme==='beige')d.theme='beige';
+  var fs=Number(r.fontSize); if(fs>=12&&fs<=22)d.fontSize=Math.round(fs);
+  if(typeof r.cover==='string')d.cover=r.cover;
+  if(typeof r.coverPrompt==='string')d.coverPrompt=r.coverPrompt;
+  if(typeof r.savedAt==='string')d.savedAt=r.savedAt;
+  if(Object.prototype.toString.call(r.chapters)==='[object Array]'&&r.chapters.length){
+    d.chapters=r.chapters.map(function(c){return {title:String(c&&c.title||''),text:String(c&&c.text||'')}});
+  }
+  return d;
+}
+
+function loadData(){
+  var raw=null;
+  try{raw=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){raw=null}
+  if(!raw||typeof raw!=='object')return blank('');
+  var d=normalize(raw);
+  if(d.title===OLD.title&&d.subtitle===OLD.subtitle&&d.author===OLD.author)return blank('');
+  return d;
+}
+
+function save(){
+  try{
+    data.savedAt=new Date().toISOString();
+    localStorage.setItem(KEY,JSON.stringify(data));
+  }catch(e){
+    toast('브라우저 저장 공간이 부족합니다. ⇩ 백업으로 파일을 내려받아 주세요.');
+  }
+  paintSave();
+}
+
+function initSaveBadge(){
+  var st=$('saveState');
+  st.textContent=data.savedAt?'자동 저장됨 ✓':'자동 저장 켜짐';
+  if(data.savedAt)$('saveTime').textContent=timeLabel(data.savedAt);
+}
+function paintSave(){
+  var b=$('saveBadge');
+  b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse');
+  $('saveState').textContent='자동 저장됨 ✓';
+  if(data.savedAt)$('saveTime').textContent=timeLabel(data.savedAt);
+}
+function timeLabel(iso){
+  var d=new Date(iso);
+  if(isNaN(d.getTime()))return '';
+  return d.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false});
+}
+
+/* ---------- state helpers ---------- */
+function hasWork(d){
+  d=d||data;
+  if((d.title||'').trim()||(d.subtitle||'').trim()||(d.author||'').trim())return true;
+  return d.chapters.some(function(c){return (c.title||'').trim()||(c.text||'').trim()});
+}
+function totals(){
+  var chars=0;
+  data.chapters.forEach(function(c){chars+=(c.text||'').length});
+  var mins=chars?Math.max(1,Math.round(chars/CPM)):0;
+  return {chars:chars,mins:mins,pct:Math.min(100,Math.round(chars/TARGET*100))};
+}
+function snap(){return {d:clone(data),current:current,page:page,view:view}}
+
+/* ---------- rendering ---------- */
+function hydrate(){
+  $('bookTitle').value=data.title;
+  $('bookSub').value=data.subtitle;
+  $('author').value=data.author;
+  $('category').value=data.category;
+  $('coverPrompt').value=data.coverPrompt;
+  $('fontSize').value=data.fontSize;
+  $('sizeText').textContent=data.fontSize;
+  $('theme').value=data.theme;
+  $('pat').value=pat;
+  $$('#chips .chip').forEach(function(b){b.classList.toggle('active',b.dataset.style===data.style)});
+}
+
+function applyPat(){$('coverPat').setAttribute('data-pat',pat)}
+
+function renderChips(){
+  $$('#chips .chip').forEach(function(b){b.classList.toggle('active',b.dataset.style===data.style)});
+}
+
+function renderStarters(){
+  $('starters').innerHTML=STARTERS.map(function(s,i){
+    return '<button class="starter" type="button" data-starter="'+i+'">'+esc(s.label)+' <b>'+esc(s.n)+'</b></button>';
+  }).join('');
+  $('pat').innerHTML=PATTERNS.map(function(p){
+    return '<option value="'+p[0]+'">'+esc(p[1])+'</option>';
+  }).join('');
+}
+
+function renderOutline(){
+  $('chapterSelect').innerHTML=data.chapters.map(function(c,i){
+    return '<option value="'+i+'">'+(i+1)+'. '+esc(c.title||'제목 없음')+'</option>';
+  }).join('');
+  $('chapterSelect').value=String(current);
+  $('outline').innerHTML=data.chapters.map(function(c,i){
+    return '<button class="ol-item'+(i===current?' active':'')+'" type="button" data-idx="'+i+'">'
+      +'<span class="ol-no">'+pad(i+1)+'</span>'
+      +'<span class="ol-title">'+esc(c.title||'제목 없음')+'</span>'
+      +'<span class="ol-meta">'+fmt((c.text||'').length)+'자</span></button>';
+  }).join('');
+  $('chapterStrip').innerHTML=data.chapters.map(function(c,i){
+    return '<button class="schip'+(i===current?' active':'')+'" type="button" data-idx="'+i+'">'+pad(i+1)+' '+esc(c.title||'제목 없음')+'</button>';
+  }).join('');
+  renderPreviewChips();
+}
+
+function renderPreviewChips(){
+  $('previewChapters').innerHTML=data.chapters.map(function(c,i){
+    return '<button class="pchip'+(String(page)===String(i)?' active':'')+'" type="button" data-idx="'+i+'">'+pad(i+1)+' '+esc(c.title||'제목 없음')+'</button>';
+  }).join('');
+}
+
+function renderEditor(){
+  var c=data.chapters[current]||{title:'',text:''};
+  $('chapterTitle').value=c.title;
+  $('chapterText').value=c.text;
+  $('chapterStep').textContent=pad(current+1)+' / '+pad(data.chapters.length);
+  updateChapterStats();
+}
+
+function updateChapterStats(){
+  var c=data.chapters[current]||{text:''};
+  var n=(c.text||'').length;
+  $('wordCount').textContent=fmt(n)+'자 · 약 '+Math.max(1,Math.round(n/CPM))+'분 분량';
+  var meta=$('outline').querySelector('[data-idx="'+current+'"] .ol-meta');
+  if(meta)meta.textContent=fmt(n)+'자';
+}
+
+function renderStats(){
+  var t=totals();
+  $('statChars').textContent=fmt(t.chars);
+  $('totalChars').textContent=fmt(t.chars);
+  $('statTime').textContent=t.chars?('약 '+t.mins+'분'):'약 0분';
+  $('statPct').textContent=t.pct+'%';
+  $('sidePct').textContent=t.pct+'%';
+  $('sideChars').textContent=fmt(t.chars)+'자';
+  $('sideBar').style.width=t.pct+'%';
+  $('introBar').style.width=t.pct+'%';
+}
+
+function renderPreview(){
+  var title=(data.title||'').trim()||'제목을 입력하세요';
+  $$('.viewtoggle button').forEach(function(b){b.classList.toggle('active',b.dataset.view===view)});
+  $('bookStage').classList.toggle('hidden',view!=='cover');
+  $('paperWrap').classList.toggle('hidden',view!=='page');
+
+  $('book').className='book theme-'+data.theme+(data.cover?' has-img':'');
+  $('coverArt').className='cover-art art-'+(SLUG[data.style]||'circuit');
+  applyPat();
+  $('coverTitle').textContent=title;
+  $('coverSub').textContent=data.subtitle||'부제를 입력하세요';
+  $('coverAuthor').textContent=data.author||'저자 미입력';
+  $('coverKicker').textContent=data.category||'E-BOOK';
+  $('spineTitle').textContent=title+(data.author?' · '+data.author:'');
+
+  var img=$('coverImg');
+  if(data.cover){img.src=data.cover;img.classList.add('on')}
+  else{img.removeAttribute('src');img.classList.remove('on')}
+
+  var paper=$('paper');
+  paper.className='paper theme-'+data.theme;
+  $('paperText').style.fontSize=data.fontSize+'px';
+
+  var kicker='', heading='', noLabel='';
+  if(page==='toc'){
+    kicker='CONTENTS'; heading='목차'; noLabel='—';
+    $('paperText').classList.add('toc');
+    $('paperText').innerHTML='<div class="toc">'+data.chapters.map(function(c,i){
+      return '<div class="tocrow"><span class="tocno">'+pad(i+1)+'</span><span class="toctitle">'+esc(c.title||'제목 없음')+'</span><span class="tocdots"></span></div>';
+    }).join('')+'</div>';
+  }else if(typeof page==='number'){
+    var c=data.chapters[page]||{title:'',text:''};
+    kicker=data.category||'E-BOOK'; heading=c.title||'제목 없음'; noLabel=pad(page+1);
+    $('paperText').classList.remove('toc');
+    $('paperText').textContent=c.text||'';
+  }else{
+    kicker=''; heading=''; noLabel='';
+    $('paperText').classList.remove('toc');
+    $('paperText').textContent='';
+  }
+  $('paperKicker').textContent=kicker;
+  $('paperTitle').textContent=heading;
+  $('paperNo').textContent=noLabel;
+  $('paperFooter').textContent=(data.author||'저자 미입력')+(data.category?' · '+data.category:'');
+  $('paperPage').textContent=(typeof page==='number'?pad(page+1):'')+(typeof page==='number'?' / '+pad(data.chapters.length):'');
+
+  var seq=['cover','toc'].concat(data.chapters.map(function(_,i){return i}));
+  var idx=seq.map(String).indexOf(String(page));
+  $('pageLabel').textContent=page==='cover'?'표지':page==='toc'?'목차':(Number(page)+1)+'장';
+  $('prev').disabled=idx<=0;
+  $('next').disabled=idx>=seq.length-1;
+  renderPreviewChips();
+}
+
+function renderAll(){
+  renderStarters(); hydrate(); renderChips(); renderOutline(); renderPreviewChips();
+  if(current>data.chapters.length-1)current=data.chapters.length-1;
+  if(current<0)current=0;
+  if(typeof page==='number'&&page>data.chapters.length-1)page=current;
+  renderEditor(); renderStats(); renderPreview(); initSaveBadge();
+}
+
+/* ---------- toast / confirm / modal ---------- */
+function toast(msg,opt){
+  opt=opt||{};
+  $('toastMsg').textContent=msg;
+  var a=$('toastAction');
+  if(opt.action){a.textContent=opt.action;a.classList.remove('hidden');toastCb=opt.onAction||null}
+  else{a.classList.add('hidden');toastCb=null}
+  var t=$('toast');
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove('show');toastCb=null},opt.ms||6000);
+}
+$('toastAction').addEventListener('click',function(){
+  var fn=toastCb;toastCb=null;
+  $('toast').classList.remove('show');
+  if(fn)fn();
+});
+
+function offerUndo(s,msg){
+  toast(msg,{action:'되돌리기',ms:9000,onAction:function(){
+    data=s.d;current=Math.min(s.current,data.chapters.length-1);page=s.page;view=s.view;
+    save();renderAll();toast('되돌렸습니다.');
+  }});
+}
+
+function askConfirm(opt){
+  return new Promise(function(res){
+    $('cfTitle').textContent=opt.title||'확인';
+    $('cfBody').innerHTML=opt.body||'';
+    $('cfOk').textContent=opt.ok||'확인';
+    $('cfOk').className='btn '+(opt.danger?'danger':'primary');
+    $('cfCancel').textContent=opt.cancel||'취소';
+    confirmResolve=function(v){$('confirmModal').classList.remove('open');confirmResolve=null;res(v)};
+    $('confirmModal').classList.add('open');
+    $('cfOk').focus();
+  });
+}
+$('cfOk').addEventListener('click',function(){if(confirmResolve)confirmResolve(true)});
+$('cfCancel').addEventListener('click',function(){if(confirmResolve)confirmResolve(false)});
+$('confirmModal').addEventListener('click',function(e){if(e.target===$('confirmModal')&&confirmResolve)confirmResolve(false)});
+
+function openInfo(title,html){
+  $('infoTitle').textContent=title;
+  $('infoBody').innerHTML=html;
+  $('infoModal').classList.add('open');
+}
+$('infoClose').addEventListener('click',function(){$('infoModal').classList.remove('open')});
+$('infoOk').addEventListener('click',function(){$('infoModal').classList.remove('open')});
+$('infoModal').addEventListener('click',function(e){if(e.target===$('infoModal'))$('infoModal').classList.remove('open')});
+
+/* ---------- chapters ---------- */
+function selectChapter(i,opt){
+  opt=opt||{};
+  i=Math.max(0,Math.min(data.chapters.length-1,i));
+  current=i;page=i;view='page';
+  renderEditor();renderOutline();renderPreview();
+  if(opt.scrollToEditor&&matchMedia('(max-width:900px)').matches){
+    setTab('write');
+    $('editorCard').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+}
+
+function addChapter(){
+  data.chapters.push({title:'새 챕터',text:''});
+  current=data.chapters.length-1;page=current;view='page';
+  save();renderAll();setTab('write');
+  var el=$('chapterTitle');el.focus();el.select();
+  toast('챕터를 추가했습니다.');
+}
+
+function deleteChapter(){
+  if(data.chapters.length<=1){toast('챕터는 최소 1개가 필요합니다.');return}
+  var c=data.chapters[current];
+  askConfirm({title:'이 챕터를 삭제할까요?',
+    body:'「'+(c.title||'제목 없음')+'」 챕터와 본문 '+fmt((c.text||'').length)+'자가 삭제됩니다.<br><br>삭제 직후 <b>실행 취소</b>로 되돌릴 수 있습니다.',
+    ok:'삭제',danger:true}).then(function(ok){
+      if(!ok)return;
+      var s=snap();
+      data.chapters.splice(current,1);
+      current=Math.max(0,current-1);page=current;view='page';
+      save();renderAll();
+      offerUndo(s,'챕터를 삭제했습니다.');
+    });
+}
+
+function applyStarter(i){
+  var st=STARTERS[i];if(!st)return;
+  var run=function(){
+    var s=snap();
+    data.chapters=st.titles.map(function(t){return {title:t,text:''}});
+    current=0;page=0;view='page';
+    save();renderAll();setTab('write');
+    offerUndo(s,'목차 뼈대 '+st.titles.length+'장을 적용했습니다. 제목을 다듬어 보세요.');
+  };
+  if(!hasWork()){run();return}
+  askConfirm({title:'목차 뼈대를 적용할까요?',
+    body:'지금 챕터 구성이 <b>'+st.titles.length+'장</b> 뼈대로 바뀌고, 기존 본문은 화면에서 사라집니다.<br><br>적용 직후 <b>실행 취소</b>로 되돌릴 수 있지만, 중요한 원고라면 먼저 ⇩ 백업을 권합니다.',
+    ok:'적용'}).then(function(ok){if(ok)run()});
+}
+
+function newProject(){
+  var go=function(){
+    var s=snap();
+    var had=hasWork();
+    data=blank('첫 번째 장');current=0;page='cover';view='cover';
+    save();renderAll();setTab('write');
+    if(had)offerUndo(s,'새 프로젝트를 시작했습니다.');
+    else toast('새 프로젝트를 시작했습니다.');
+  };
+  if(!hasWork()){go();return}
+  askConfirm({title:'새 프로젝트를 시작할까요?',
+    body:'지금 작업 중인 원고가 화면에서 사라집니다. 필요하면 먼저 <b>⇩ 백업</b>으로 저장하세요.<br><br>바꾼 직후에는 <b>실행 취소</b>로 되돌릴 수 있습니다.',
+    ok:'새로 시작'}).then(function(ok){if(ok)go()});
+}
+
+function loadExample(){
+  askConfirm({title:'예시 원고를 불러올까요?',
+    body:'「혼자 일하지 않는 시대」 예시가 제목·부제·표지 프롬프트·챕터 3편까지 통째로 들어옵니다.'+(hasWork()?'<br><br>지금 쓰던 내용은 <b>실행 취소</b>로 되돌릴 수 있습니다.':''),
+    ok:'예시 불러오기'}).then(function(ok){
+      if(!ok)return;
+      var s=snap();
+      data=clone(SAMPLE);
+      current=0;page='cover';view='cover';
+      save();renderAll();setTab('write');
+      offerUndo(s,'예시 원고를 불러왔습니다.');
+    });
+}
+
+/* ---------- export ---------- */
+function safeName(){return ((data.title||'ebook').replace(/[^가-힣a-zA-Z0-9_-]+/g,'_').slice(0,50))||'ebook'}
+function download(filename,text,type){
+  var blob=new Blob([text],{type:type});
+  var u=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=u;a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(u)},1000);
+}
+function exportTxt(){
+  var t=data.title+'\n'+(data.subtitle||'')+'\n저자: '+(data.author||'')+'\n\n'+data.chapters.map(function(c,i){return (i+1)+'. '+(c.title||'')+'\n\n'+(c.text||'')}).join('\n\n');
+  download(safeName()+'.txt',t,'text/plain;charset=utf-8');
+  toast('TXT 파일을 내려받았습니다.');
+}
+function exportJson(){
+  download(safeName()+'.json',JSON.stringify(data,null,2),'application/json');
+  toast('백업 파일(JSON)을 내려받았습니다.');
+}
+function exportHtml(){
+  var d=data;
+  var ink=d.theme==='beige'?'#241F17':'#F6F1E3';
+  var bg=d.theme==='beige'?'linear-gradient(160deg,#FBF3E1,#E9D7B6)':'linear-gradient(160deg,#26296B,#0A0C26)';
+  var doc='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    +'<title>'+esc(d.title||'전자책')+'</title><style>'
+    +'@page{margin:22mm 18mm}'
+    +'body{max-width:720px;margin:0 auto;padding:40px 22px;font-family:"Noto Serif KR","Noto Serif CJK KR",Georgia,serif;line-height:1.95;color:#241F18;background:#FFFDF8}'
+    +'.cover{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:'+ink+';background:'+bg+';border-radius:4px;padding:48px 32px;page-break-after:always;box-shadow:0 18px 40px -22px rgba(0,0,0,.5)}'
+    +'.cover img{max-width:220px;border-radius:2px;margin-bottom:26px}'
+    +'.cover .kicker{font-family:sans-serif;font-size:10px;letter-spacing:.2em;opacity:.7;margin-bottom:22px}'
+    +'.cover h1{font-size:34px;line-height:1.4;margin:0 0 14px;font-weight:600}'
+    +'.cover .sub{opacity:.8;font-size:14px;margin-bottom:34px}'
+    +'.cover .author{font-family:sans-serif;font-size:11px;letter-spacing:.18em;opacity:.75}'
+    +'.toc{page-break-after:always;padding-top:26px}'
+    +'.toc h2{font-size:20px;letter-spacing:.1em}'
+    +'.toc p{display:flex;justify-content:space-between;border-bottom:1px solid #E8DFCE;padding:9px 0;font-size:14px}'
+    +'section.ch{page-break-before:always}'
+    +'section.ch h2{font-size:22px;margin:0 0 18px;border-bottom:1px solid #E8DFCE;padding-bottom:12px}'
+    +'section.ch .no{font-family:sans-serif;font-size:10px;letter-spacing:.18em;color:#9A8F7C;display:block;margin-bottom:8px}'
+    +'section.ch p{white-space:pre-wrap;margin:0}'
+    +'@media print{body{background:#fff}.cover{box-shadow:none}}'
+    +'</style></head><body>'
+    +'<div class="cover">'+(d.cover?'<img src="'+d.cover+'" alt="책 표지">':'')
+    +'<div class="kicker">'+esc(d.category||'E-BOOK')+'</div>'
+    +'<h1>'+esc(d.title||'제목 없음')+'</h1>'
+    +'<div class="sub">'+esc(d.subtitle||'')+'</div>'
+    +'<div class="author">'+esc(d.author||'')+'</div></div>'
+    +'<div class="toc"><h2>목차</h2>'+d.chapters.map(function(c,i){return '<p><span>'+pad(i+1)+'　'+esc(c.title||'')+'</span></p>'}).join('')+'</div>'
+    +d.chapters.map(function(c,i){return '<section class="ch"><span class="no">CHAPTER '+pad(i+1)+'</span><h2>'+esc(c.title||'')+'</h2><p>'+esc(c.text||'')+'</p></section>'}).join('')
+    +'</body></html>';
+  download(safeName()+'.html',doc,'text/html;charset=utf-8');
+  toast('HTML 파일을 내려받았습니다.');
+}
+
+/* ---------- UI actions ---------- */
+function setTab(t){
+  document.body.setAttribute('data-tab',t);
+  $$('.seg-btn').forEach(function(b){
+    var on=b.dataset.tab===t;
+    b.classList.toggle('active',on);
+    b.setAttribute('aria-selected',on?'true':'false');
+  });
+  if(t==='preview')renderPreview();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function openMenu(){
+  menuOpen=true;
+  $('menuSheet').classList.add('open');
+  $('sheetBg').classList.add('open');
+}
+function closeMenu(){
+  menuOpen=false;
+  $('menuSheet').classList.remove('open');
+  $('sheetBg').classList.remove('open');
+}
+
+function action(a){
+  if(a==='new'){closeMenu();newProject()}
+  else if(a==='example'){closeMenu();loadExample()}
+  else if(a==='html'){closeMenu();exportHtml()}
+  else if(a==='txt'){closeMenu();exportTxt()}
+  else if(a==='json'){closeMenu();exportJson()}
+  else if(a==='ai'){closeMenu();openInfo('AI 연결 설정','이 앱은 <b>이 브라우저에 로그인된 내 ChatGPT</b>로 원고를 씁니다. API 키는 받거나 저장하지 않습니다.<br><br>1. 원고 아래 「AI · 내 ChatGPT로 쓰기」에서 할 일을 고릅니다.<br>2. 「ChatGPT에서 쓰기」를 누르면 새 탭에 ChatGPT가 열리고 요청문이 채워집니다. 비어 있으면 붙여넣기(Ctrl+V) 하세요.<br>3. ChatGPT의 답을 복사한 뒤 「답 붙여넣기」를 누르면 지금 챕터 본문에 들어갑니다.<br><br>ChatGPT에 로그인돼 있지 않으면 새 탭에서 먼저 로그인하세요.')}
+  else if(a==='guide'){closeMenu();openGuide()}
+  else if(a==='add'){addChapter()}
+  else if(a==='preview'){closeMenu();setTab('preview')}
+}
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');
+  if(b){action(b.dataset.act)}
+  var st=e.target.closest('[data-starter]');
+  if(st){applyStarter(Number(st.dataset.starter))}
+  var ch=e.target.closest('#outline [data-idx], #chapterStrip [data-idx]');
+  if(ch){selectChapter(Number(ch.dataset.idx),{scrollToEditor:ch.parentNode.id==='chapterStrip'})}
+  var pc=e.target.closest('#previewChapters [data-idx]');
+  if(pc){selectChapter(Number(pc.dataset.idx))}
+});
+
+/* ---------- guide ---------- */
+function drawGuide(){
+  $('guideNav').innerHTML=GUIDE.map(function(g,i){
+    return '<button type="button" class="'+(guideIdx===i?'active':'')+'" data-guide="'+i+'"><span>'+pad(i+1)+'</span>'+esc(g[0])+'</button>';
+  }).join('');
+  $('guideBody').innerHTML='<h3>'+esc(GUIDE[guideIdx][0])+'</h3>'+esc(GUIDE[guideIdx][1]);
+}
+$('guideNav').addEventListener('click',function(e){
+  var b=e.target.closest('[data-guide]');
+  if(b){guideIdx=Number(b.dataset.guide);drawGuide()}
+});
+function openGuide(){$('guideModal').classList.add('open');drawGuide()}
+$('closeGuide').addEventListener('click',function(){$('guideModal').classList.remove('open')});
+$('guideModal').addEventListener('click',function(e){if(e.target===$('guideModal'))$('guideModal').classList.remove('open')});
+
+/* ---------- form events ---------- */
+[['bookTitle','title'],['bookSub','subtitle'],['author','author'],['category','category'],['coverPrompt','coverPrompt']].forEach(function(pair){
+  $(pair[0]).addEventListener('input',function(e){
+    data[pair[1]]=e.target.value;
+    save();renderPreview();
+  });
+});
+$('chapterTitle').addEventListener('input',function(e){
+  data.chapters[current].title=e.target.value;
+  save();renderOutline();renderPreview();
+});
+$('chapterText').addEventListener('input',function(e){
+  data.chapters[current].text=e.target.value;
+  save();updateChapterStats();renderStats();renderPreview();
+});
+$('chapterSelect').addEventListener('change',function(e){selectChapter(Number(e.target.value))});
+$('addChapter').addEventListener('click',function(e){e.preventDefault();addChapter()});
+$('deleteChapter').addEventListener('click',deleteChapter);
+$('theme').addEventListener('change',function(e){data.theme=e.target.value;save();renderPreview()});
+$('pat').addEventListener('change',function(e){
+  pat=e.target.value;
+  try{localStorage.setItem(PAT_KEY,pat)}catch(err){}
+  applyPat();
+});
+$('fontSize').addEventListener('input',function(e){
+  data.fontSize=Number(e.target.value);
+  $('sizeText').textContent=data.fontSize;
+  save();renderPreview();
+});
+$('coverFile').addEventListener('change',function(e){
+  var f=e.target.files&&e.target.files[0];
+  if(!f)return;
+  if(f.size>2*1024*1024){toast('브라우저 저장을 위해 2MB 이하 이미지를 사용해 주세요.');e.target.value='';return}
+  var reader=new FileReader();
+  reader.onload=function(){data.cover=reader.result;save();renderPreview();toast('표지 이미지를 올렸습니다.')};
+  reader.readAsDataURL(f);
+  e.target.value='';
+});
+$('clearCover').addEventListener('click',function(){
+  if(!data.cover){toast('올린 표지 이미지가 없습니다.');return}
+  data.cover='';save();renderPreview();toast('표지 이미지를 비웠습니다.');
+});
+$('copyPrompt').addEventListener('click',function(){
+  var text=data.coverPrompt||'';
+  if(!text){toast('복사할 프롬프트가 비어 있습니다.');return}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast('프롬프트를 복사했습니다.')},function(){toast('복사할 수 없습니다. 직접 선택해 복사해 주세요.')});
+  }else{toast('복사할 수 없습니다. 직접 선택해 복사해 주세요.')}
+});
+$('generate').addEventListener('click',function(){
+  save();renderPreview();
+  $('paper').scrollIntoView({behavior:'smooth',block:'nearest'});
+  toast('미리보기를 갱신했습니다.');
+});
+/* ---------- 내 ChatGPT로 쓰기 ---------- */
+var GPT_URL='https://chatgpt.com/', GPT_Q_MAX=6000, FENCE='"""';
+function gptPrompt(task){
+  var c=data.chapters[current]||{title:'',text:''};
+  var outline=data.chapters.map(function(ch,i){return (i+1)+'. '+((ch.title||'').trim()||'(제목 없음)')}).join('\n');
+  var lines=['당신은 한국어 전자책을 함께 쓰는 편집자입니다.',''];
+  if((data.title||'').trim())lines.push('책 제목: '+data.title.trim());
+  if((data.subtitle||'').trim())lines.push('부제: '+data.subtitle.trim());
+  if((data.category||'').trim())lines.push('분야: '+data.category.trim());
+  lines.push('','목차:',outline,'','지금 쓸 챕터: '+(current+1)+'장 '+((c.title||'').trim()||'(제목 없음)'));
+  var body=(c.text||'').trim();
+  if(task==='draft'){
+    lines.push('','요청: 이 챕터의 본문 초안을 써 주세요. 1,200~1,800자, 짧은 문단 여러 개, 쉬운 우리말로 씁니다.');
+    if(body)lines.push('지금까지 적어 둔 메모나 문장을 살려 주세요:',FENCE+body+FENCE);
+  }else if(task==='continue'){
+    lines.push('','요청: 아래 본문에 자연스럽게 이어질 다음 내용을 600~1,000자로 써 주세요. 앞부분은 다시 쓰지 마세요.',FENCE+body+FENCE);
+  }else{
+    lines.push('','요청: 아래 본문의 뜻은 그대로 두고 문장만 매끄럽게 다듬어 주세요. 사실을 더하거나 빼지 마세요.',FENCE+body+FENCE);
+  }
+  lines.push('','답에는 본문만 써 주세요. 제목, 설명, 마크다운 기호(#, **, -)는 넣지 마세요.');
+  return lines.join('\n');
+}
+function copyText(text){
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text).then(function(){return true},function(){return false});
+  return Promise.resolve(false);
+}
+$('gptOpen').addEventListener('click',function(){
+  var task=$('gptTask').value;
+  var c=data.chapters[current]||{text:''};
+  if(task!=='draft'&&!(c.text||'').trim()){toast('이어서 쓰기와 다듬기는 본문이 있어야 합니다. 먼저 「초안 쓰기」를 골라 보세요.');return}
+  var prompt=gptPrompt(task);
+  var copied=copyText(prompt);
+  var q=encodeURIComponent(prompt);
+  var url=q.length<=GPT_Q_MAX?GPT_URL+'?q='+q:GPT_URL;
+  var w=window.open(url,'_blank');
+  copied.then(function(ok){
+    if(!w){toast(ok?'팝업이 막혔습니다. 요청문은 복사해 두었으니 chatgpt.com을 열고 붙여넣기(Ctrl+V) 하세요.':'팝업이 막혔습니다. 주소창 오른쪽에서 이 사이트의 팝업을 허용해 주세요.',{ms:9000});return}
+    if(url===GPT_URL)toast(ok?'요청문이 길어 복사해 두었습니다. ChatGPT 입력창에 붙여넣기(Ctrl+V) 하세요.':'요청문이 길어 자동으로 채우지 못했습니다. 본문을 줄여 다시 시도해 주세요.',{ms:9000});
+    else toast('ChatGPT가 새 탭에서 열렸습니다. 답을 복사한 뒤 「답 붙여넣기」를 누르세요.'+(ok?' (요청문도 복사해 두었습니다)':''),{ms:9000});
+  });
+});
+function cleanAnswer(t){
+  return String(t||'').replace(/\r\n/g,'\n').replace(/^\s*#{1,6}\s+/gm,'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/\n{3,}/g,'\n\n').trim();
+}
+function putAnswer(text){
+  var c=data.chapters[current];
+  var before=snap();
+  var has=!!(c.text||'').trim();
+  var apply=function(mode){
+    var replace=mode==='replace'||!has;
+    c.text=replace?text:(c.text.replace(/\s+$/,'')+'\n\n'+text);
+    save();renderEditor();updateChapterStats();renderStats();renderPreview();
+    offerUndo(before,replace?'ChatGPT 답을 본문에 넣었습니다.':'ChatGPT 답을 본문 뒤에 이어 붙였습니다.');
+  };
+  if(!has){apply('replace');return}
+  askConfirm({title:'답 붙여넣기',body:'지금 챕터에 본문이 있습니다. 어떻게 넣을까요?',ok:'본문 바꾸기',cancel:'뒤에 이어 붙이기'})
+    .then(function(v){apply(v?'replace':'append')});
+}
+$('gptPaste').addEventListener('click',function(){
+  if(!(navigator.clipboard&&navigator.clipboard.readText)){toast('이 브라우저는 붙여넣기 버튼을 지원하지 않습니다. 본문 칸에 직접 붙여넣기(Ctrl+V) 해 주세요.');$('chapterText').focus();return}
+  navigator.clipboard.readText().then(function(t){
+    t=cleanAnswer(t);
+    if(!t){toast('복사된 답이 없습니다. ChatGPT 답 아래의 복사 버튼을 먼저 눌러 주세요.');return}
+    if(t===cleanAnswer(gptPrompt($('gptTask').value))){toast('아직 요청문이 복사돼 있습니다. ChatGPT의 답을 복사한 뒤 다시 눌러 주세요.');return}
+    putAnswer(t);
+  },function(){toast('붙여넣기 권한이 없습니다. 본문 칸에 직접 붙여넣기(Ctrl+V) 해 주세요.',{ms:8000});$('chapterText').focus()});
+});
+
+$('menuBtn').addEventListener('click',openMenu);
+$('menuClose').addEventListener('click',closeMenu);
+$('sheetBg').addEventListener('click',closeMenu);
+
+$$('.seg-btn').forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.tab)})});
+$$('.viewtoggle button').forEach(function(b){
+  b.addEventListener('click',function(){
+    view=b.dataset.view;
+    if(view==='page'&&page==='cover')page='toc';
+    if(view==='cover')page='cover';
+    renderPreview();
+  });
+});
+$('prev').addEventListener('click',function(){movePage(-1)});
+$('next').addEventListener('click',function(){movePage(1)});
+function movePage(dir){
+  var seq=['cover','toc'].concat(data.chapters.map(function(_,i){return i}));
+  var idx=seq.map(String).indexOf(String(page));
+  if(idx<0)idx=0;
+  var next=seq[Math.max(0,Math.min(seq.length-1,idx+dir))];
+  page=next;
+  view=next==='cover'?'cover':'page';
+  renderPreview();
+}
+$('fullscreen').addEventListener('click',function(){
+  var el=document.querySelector('.previewpane');
+  try{
+    if(document.fullscreenElement){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){})}
+    else if(el.requestFullscreen){var q=el.requestFullscreen();if(q&&q.catch)q.catch(function(){})}
+  }catch(e){}
+});
+
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    if($('confirmModal').classList.contains('open')){if(confirmResolve)confirmResolve(false);return}
+    if($('guideModal').classList.contains('open')){$('guideModal').classList.remove('open');return}
+    if($('infoModal').classList.contains('open')){$('infoModal').classList.remove('open');return}
+    if(menuOpen)closeMenu();
+    return;
+  }
+  if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==='s'){
+    e.preventDefault();save();toast('저장했습니다.');
+  }
+});
+
+/* fullscreen styling */
+document.addEventListener('fullscreenchange',function(){
+  var el=document.querySelector('.previewpane');
+  if(document.fullscreenElement===el){el.style.background='#F2EFE7';el.style.padding='18px';el.style.height='100vh'}
+  else{el.style.background='';el.style.padding='';el.style.height=''}
+});
+
+/* ---------- init ---------- */
+function measureHead(){
+  var h=0;
+  var t=document.getElementById('topbar'), s=document.querySelector('.seg');
+  if(t)h+=t.offsetHeight;
+  if(s&&getComputedStyle(s).display!=='none')h+=s.offsetHeight;
+  document.documentElement.style.setProperty('--mhead',h+'px');
+}
+window.addEventListener('resize',measureHead);
+window.addEventListener('load',measureHead);
+setTimeout(measureHead,400);
+measureHead();
+renderAll();
+if(typeof page==='string'&&page==='cover')view='cover';
+})();
+</script>
+</body>
+</html>
