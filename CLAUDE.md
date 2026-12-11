@@ -28,7 +28,7 @@
 | 원본 코드 | GitHub `island619-art/perplexity-prompt-generator` › `maum-card/index.html` |
 | 앱 주소 (Vercel) | https://maum-card-eosin.vercel.app/ |
 | Vercel 프로젝트 | `maum-card` (팀 island619-1874), 루트 폴더 `maum-card`, GitHub `main`과 연결 |
-| 예전 주소 (GitHub Pages) | https://island619-art.github.io/perplexity-prompt-generator/maum-card/ (계속 동작하지만 블로그에서는 쓰지 않음) |
+| 예전 주소 (GitHub Pages) | https://island619-art.github.io/perplexity-prompt-generator/maum-card/ → 블로그 페이지로 자동 이동 (`index.html` 맨 위 스크립트, github.io 주소에서만 동작. Vercel·블로그 iframe 안에서는 이동하지 않아야 무한 이동이 생기지 않음) |
 | 블로그 페이지 | https://jessieworks.com/maum-card/ (워드프레스 페이지 ID 624) |
 | 블로그 목차 | https://jessieworks.com/ai-automation/ (페이지 ID 368) 「따라하기 목차」 4번 |
 
