@@ -47,7 +47,8 @@
 
 jessieworks.com에 올리는 앱·페이지 링크는 구글 시트 「JessieWorks 홈페이지 링크 목록」이 기준이다. 사용자가 시트에 한 줄을 추가하면, 그 줄을 보고 홈페이지에 반영한다.
 
-- 시트: https://docs.google.com/spreadsheets/d/1r1f6y0C-zwOZs9NenACc_zz845A6ovCkPN7_4KlsRQE/edit (드라이브 나만의_비서 › 프로그램)
+- 시트: https://docs.google.com/spreadsheets/d/1r1f6y0C-zwOZs9NenACc_zz845A6ovCkPN7_4KlsRQE/edit?pli=1&gid=0#gid=0 (드라이브 나만의_비서 › 프로그램, 스프레드시트 ID `1r1f6y0C-zwOZs9NenACc_zz845A6ovCkPN7_4KlsRQE`)
+- **부르는 이름: 「제시홈시트」.** 사용자가 「제시홈시트」라고 하면 이 시트를 뜻한다. 다른 시트를 찾지 말고 위 주소(ID)로 바로 연결한다. 「제시홈시트 반영해 줘」는 「시트 반영해 줘」와 같다.
 - 「링크 목록」 탭 열: 표시 위치 | 순서 | 표시 이름 | 블로그 페이지 | 앱 주소 | 원본·배포 | 만든 날 | 반영 상태 | 메모
 - **사용자는 앱 주소(E열)만 넣는다 (2026-12-11 결정).** 「시트 반영해 줘」라고 하면, 앱 주소는 있고 반영 상태가 비었거나 「반영 대기」인 줄을 모두 처리한다.
   1. 표시 이름이 비었으면 앱 화면의 `<title>`을 쓴다 (Vercel 앱은 `web_fetch_vercel_url`로 읽는다). 읽을 수 없으면 사용자에게 이름만 묻는다.
